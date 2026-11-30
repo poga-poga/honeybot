@@ -149,78 +149,90 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         /* Top-Left Overlay: Body Assembly & Execution Rate */
+        /* Vertical Telemetry HUD & Execution Gauge (بالطول) */
         .assembly-card {
             position: absolute;
             top: 20px;
             left: 24px;
-            background: rgba(8, 18, 32, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: linear-gradient(180deg, rgba(10, 22, 40, 0.92) 0%, rgba(6, 12, 22, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.4);
             border-radius: 12px;
-            padding: 1.2rem 1.4rem;
-            width: 320px;
+            padding: 1.2rem 1rem;
+            width: 140px;
             z-index: 10;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 0 15px rgba(56, 189, 248, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .assembly-card h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.35rem;
+            font-size: 0.95rem;
             color: #fff;
             letter-spacing: 1px;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.2rem;
+            text-align: center;
             text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
         }
         .assembly-card .sub-label {
-            font-size: 0.95rem;
+            font-size: 0.72rem;
             color: var(--text-dim);
             margin-bottom: 0.8rem;
-            display: block;
+            text-align: center;
             font-weight: 600;
+            line-height: 1.2;
         }
-        .exec-rate-bar-container {
+        .exec-rate-vertical-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            height: 180px;
+            margin-bottom: 0.6rem;
+        }
+        .exec-rate-vbar {
             position: relative;
-            width: 100%;
-            height: 28px;
+            width: 24px;
+            height: 100%;
             background: #0f172a;
-            border-radius: 4px;
+            border-radius: 5px;
             border: 1px solid #334155;
             display: flex;
+            flex-direction: column-reverse;
             overflow: visible;
-            margin-bottom: 0.5rem;
         }
-        .bar-seg { height: 100%; }
-        .seg-red { width: 40%; background: linear-gradient(90deg, #ef4444, #dc2626); }
-        .seg-yellow { width: 30%; background: linear-gradient(90deg, #eab308, #ca8a04); }
-        .seg-cyan { width: 28%; background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+        .vseg-red { height: 35%; width: 100%; background: linear-gradient(180deg, #dc2626, #ef4444); border-radius: 0 0 4px 4px; }
+        .vseg-yellow { height: 35%; width: 100%; background: linear-gradient(180deg, #ca8a04, #eab308); }
+        .vseg-cyan { height: 30%; width: 100%; background: linear-gradient(180deg, #0ea5e9, #38bdf8); border-radius: 4px 4px 0 0; }
         
-        .rate-cursor {
+        .rate-cursor-v {
             position: absolute;
-            top: -6px;
-            left: 92%;
-            transform: translateX(-50%);
-            width: 38px;
-            height: 40px;
+            left: 28px;
+            bottom: 92%;
+            transform: translateY(50%);
+            width: 36px;
+            height: 28px;
             background: #ffffff;
             color: #0b1120;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 0.95rem;
-            border-radius: 5px;
+            font-size: 0.85rem;
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.95);
             border: 2px solid #38bdf8;
-            cursor: pointer;
-            transition: left 0.5s ease;
+            transition: bottom 0.5s ease;
         }
-        .rate-scale {
+        .rate-scale-v {
             display: flex;
+            flex-direction: column-reverse;
             justify-content: space-between;
+            height: 100%;
             font-family: monospace;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-dim);
-            padding: 0 2px;
         }
 
         /* 3D Canvas */
@@ -620,24 +632,27 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
 
     <!-- Central 3D Digital Twin Stage -->
     <div class="stage-container" id="stageContainer">
-        <!-- Overlay Card: Custom Title & Execution Rate Bar -->
+        <!-- Vertical Assembly HUD & Execution Rate Gauge (بالطول) -->
         <div class="assembly-card">
-            <h2>Prime Mover Line</h2>
-            <span class="sub-label">Heavy Tractor Assembly Rate</span>
-            <div class="exec-rate-bar-container">
-                <div class="bar-seg seg-red"></div>
-                <div class="bar-seg seg-yellow"></div>
-                <div class="bar-seg seg-cyan"></div>
-                <div class="rate-cursor" id="rateCursor" title="Live Line Execution Rate">98</div>
+            <h2>LINE YIELD</h2>
+            <span class="sub-label">Heavy Haul Production Rate</span>
+            <div class="exec-rate-vertical-container">
+                <div class="rate-scale-v">
+                    <span>100</span>
+                    <span>80</span>
+                    <span>60</span>
+                    <span>40</span>
+                    <span>20</span>
+                    <span>0</span>
+                </div>
+                <div class="exec-rate-vbar">
+                    <div class="vseg-red"></div>
+                    <div class="vseg-yellow"></div>
+                    <div class="vseg-cyan"></div>
+                    <div class="rate-cursor-v" id="rateCursor" title="Live Line Execution Rate">98%</div>
+                </div>
             </div>
-            <div class="rate-scale">
-                <span>0</span>
-                <span>20</span>
-                <span>40</span>
-                <span>60</span>
-                <span>80</span>
-                <span>100</span>
-            </div>
+            <span style="font-size:0.68rem; color:#38bdf8; font-family:monospace; font-weight:bold;">● OPTIMAL</span>
         </div>
 
         <!-- 3D Interactive WebGL / Wireframe Hologram Canvas -->
@@ -1115,265 +1130,374 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             tCtx.restore();
         }
 
-        // Massive Commercial Heavy Hauler / Cargo Truck Chassis Hologram
+        // Photorealistic Volumetric Heavy Cargo Hauler & Skeleton Body Chassis
         function drawExactVehicleWireframe(cx, cy, alarm) {
             tCtx.save();
-            const wireColor = alarm ? 'rgba(239, 68, 68, 0.95)' : 'rgba(125, 211, 252, 0.95)';
-            const meshColor = alarm ? 'rgba(239, 68, 68, 0.4)' : 'rgba(56, 189, 248, 0.35)';
-            const bodyFill = alarm ? 'rgba(239, 68, 68, 0.08)' : 'rgba(14, 42, 71, 0.35)';
+            const mainBorder = alarm ? '#ef4444' : '#38bdf8';
+            const steelPlate = alarm ? 'rgba(80, 20, 20, 0.7)' : 'rgba(16, 36, 62, 0.75)';
+            const ribColor = alarm ? 'rgba(239, 68, 68, 0.5)' : 'rgba(56, 189, 248, 0.45)';
+            const highlightGlow = alarm ? '#ff4d4d' : '#00d2ff';
 
-            tCtx.strokeStyle = wireColor;
-            tCtx.fillStyle = bodyFill;
-            tCtx.lineWidth = 2;
-
-            const tW = 390;
-            const tH = 145;
+            const tW = 410;
+            const tH = 150;
             const x0 = cx - tW / 2;
             const y0 = cy - tH;
 
-            // 1. Heavy Structural Ladder Chassis Frame (Double I-Beam Steel Rails)
-            tCtx.strokeRect(x0, cy - 24, tW, 24);
-            tCtx.fillRect(x0, cy - 24, tW, 24);
-            // Chassis cross-members
-            for (let cm = x0 + 20; cm < x0 + tW; cm += 28) {
+            // 1. Heavy Structural Double-Beam Chassis Frame with Depth Shading
+            const frameGrad = tCtx.createLinearGradient(x0, cy - 26, x0, cy);
+            frameGrad.addColorStop(0, alarm ? '#7f1d1d' : '#1e3a8a');
+            frameGrad.addColorStop(1, alarm ? '#450a0a' : '#0a1628');
+            tCtx.fillStyle = frameGrad;
+            tCtx.strokeStyle = mainBorder;
+            tCtx.lineWidth = 2.5;
+
+            tCtx.fillRect(x0, cy - 26, tW, 26);
+            tCtx.strokeRect(x0, cy - 26, tW, 26);
+
+            // Steel Chassis Rivets & Cross-Girders
+            tCtx.strokeStyle = ribColor;
+            tCtx.lineWidth = 1.4;
+            for (let cm = x0 + 22; cm < x0 + tW; cm += 26) {
                 tCtx.beginPath();
-                tCtx.moveTo(cm, cy - 24);
+                tCtx.moveTo(cm, cy - 26);
                 tCtx.lineTo(cm, cy);
                 tCtx.stroke();
+                // Rivet head
+                tCtx.beginPath();
+                tCtx.arc(cm, cy - 13, 2, 0, Math.PI * 2);
+                tCtx.fillStyle = '#ffffff';
+                tCtx.fill();
             }
 
-            // 2. Heavy 4-Axle Heavy-Haul Wheel Configuration (Quad-Axle Array)
-            const whRadius = 36;
-            const wheelX = [x0 + 55, x0 + 125, x0 + 195, x0 + tW - 55]; // 3 Rear Heavy Drive Axles + 1 Front Steering Axle
+            // 2. Heavy-Duty 4-Axle Industrial Wheels with 3D Radial Shading
+            const whRadius = 38;
+            const wheelX = [x0 + 60, x0 + 130, x0 + 200, x0 + tW - 60];
             wheelX.forEach((wx, idx) => {
-                // Outer Tire
+                // Tire Tread Layer
+                const tireGrad = tCtx.createRadialGradient(wx, cy, 18, wx, cy, whRadius);
+                tireGrad.addColorStop(0, '#0f172a');
+                tireGrad.addColorStop(0.7, '#1e293b');
+                tireGrad.addColorStop(1, alarm ? '#7f1d1d' : '#0284c7');
+                tCtx.fillStyle = tireGrad;
+                tCtx.strokeStyle = mainBorder;
+                tCtx.lineWidth = 2.5;
+
                 tCtx.beginPath();
                 tCtx.arc(wx, cy, whRadius, 0, Math.PI * 2);
-                tCtx.stroke();
-                // Rim
-                tCtx.beginPath();
-                tCtx.arc(wx, cy, 20, 0, Math.PI * 2);
-                tCtx.stroke();
-                // Planetary Gear Hub
-                tCtx.beginPath();
-                tCtx.arc(wx, cy, 8, 0, Math.PI * 2);
-                tCtx.fillStyle = wireColor;
                 tCtx.fill();
-                // Wheel Rim Spokes
-                for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+                tCtx.stroke();
+
+                // Tire Tread Notches
+                tCtx.strokeStyle = ribColor;
+                tCtx.lineWidth = 1.2;
+                for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
                     tCtx.beginPath();
-                    tCtx.moveTo(wx + Math.cos(a) * 8, cy + Math.sin(a) * 8);
-                    tCtx.lineTo(wx + Math.cos(a) * 20, cy + Math.sin(a) * 20);
+                    tCtx.moveTo(wx + Math.cos(a) * (whRadius - 6), cy + Math.sin(a) * (whRadius - 6));
+                    tCtx.lineTo(wx + Math.cos(a) * whRadius, cy + Math.sin(a) * whRadius);
                     tCtx.stroke();
+                }
+
+                // Inner Cast Rim
+                tCtx.beginPath();
+                tCtx.arc(wx, cy, 22, 0, Math.PI * 2);
+                tCtx.fillStyle = '#091322';
+                tCtx.fill();
+                tCtx.stroke();
+
+                // Planetary Hub
+                tCtx.beginPath();
+                tCtx.arc(wx, cy, 9, 0, Math.PI * 2);
+                tCtx.fillStyle = highlightGlow;
+                tCtx.fill();
+
+                // Heavy Wheel Lug Bolts
+                for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+                    const lx = wx + Math.cos(a) * 15;
+                    const ly = cy + Math.sin(a) * 15;
+                    tCtx.beginPath();
+                    tCtx.arc(lx, ly, 2, 0, Math.PI * 2);
+                    tCtx.fillStyle = '#ffffff';
+                    tCtx.fill();
                 }
             });
 
-            // 3. Massive Open Cargo Skeleton / Box Bed on the Rear Frame (هيكل شحن ضخم مع أضلاع تقوية)
-            const bedW = 215;
-            const bedH = 110;
+            // 3. Volumetric Heavy Cargo Skeleton / Open Box Bed (هيكل شحن حقيقي مجسم)
+            const bedW = 225;
+            const bedH = 115;
             const bedX = x0 + 10;
-            const bedY = cy - 24 - bedH;
+            const bedY = cy - 26 - bedH;
 
-            tCtx.strokeRect(bedX, bedY, bedW, bedH);
+            // Semi-transparent Steel Cargo Enclosure
+            const bedGrad = tCtx.createLinearGradient(bedX, bedY, bedX, bedY + bedH);
+            bedGrad.addColorStop(0, steelPlate);
+            bedGrad.addColorStop(1, 'rgba(8, 18, 32, 0.9)');
+            tCtx.fillStyle = bedGrad;
+            tCtx.strokeStyle = mainBorder;
+            tCtx.lineWidth = 2.2;
+
             tCtx.fillRect(bedX, bedY, bedW, bedH);
+            tCtx.strokeRect(bedX, bedY, bedW, bedH);
 
-            // Skeleton Roll-Cage & Cargo Ribs (شبكة تقوية هيكل الشحن الفولاذي)
-            tCtx.strokeStyle = meshColor;
+            // Solid Reinforced Frame Posts (Vertical Stanchions)
+            for (let bx = bedX + 18; bx <= bedX + bedW - 10; bx += 28) {
+                tCtx.fillStyle = 'rgba(2, 132, 199, 0.18)';
+                tCtx.fillRect(bx - 3, bedY, 6, bedH);
+                tCtx.strokeStyle = ribColor;
+                tCtx.strokeRect(bx - 3, bedY, 6, bedH);
+            }
+
+            // Heavy Horizontal Rub-Rails
+            [0.25, 0.5, 0.75].forEach(r => {
+                const hy = bedY + bedH * r;
+                tCtx.strokeStyle = mainBorder;
+                tCtx.lineWidth = 1.8;
+                tCtx.beginPath();
+                tCtx.moveTo(bedX, hy);
+                tCtx.lineTo(bedX + bedW, hy);
+                tCtx.stroke();
+            });
+
+            // Diagonal Triangular Gussets for Rigidity
+            tCtx.strokeStyle = ribColor;
             tCtx.lineWidth = 1.2;
-            for (let bx = bedX + 20; bx < bedX + bedW; bx += 22) {
+            for (let gx = bedX + 18; gx < bedX + bedW - 20; gx += 56) {
                 tCtx.beginPath();
-                tCtx.moveTo(bx, bedY);
-                tCtx.lineTo(bx, cy - 24);
+                tCtx.moveTo(gx, bedY);
+                tCtx.lineTo(gx + 56, bedY + bedH);
+                tCtx.moveTo(gx + 56, bedY);
+                tCtx.lineTo(gx, bedY + bedH);
                 tCtx.stroke();
             }
-            for (let by = bedY + 25; by < cy - 24; by += 28) {
-                tCtx.beginPath();
-                tCtx.moveTo(bedX, by);
-                tCtx.lineTo(bedX + bedW, by);
-                tCtx.stroke();
-            }
-            // Cross Bracing X-Frame on Cargo Sides
-            tCtx.beginPath();
-            tCtx.moveTo(bedX, bedY);
-            tCtx.lineTo(bedX + bedW * 0.5, cy - 24);
-            tCtx.lineTo(bedX + bedW, bedY);
-            tCtx.stroke();
 
-            // 4. Heavy Cab-Over Truck Cabin (قمرة القيادة الضخمة مع رفارف انسيابية)
-            const cabX = bedX + bedW + 10;
-            const cabW = tW - (bedW + 20);
+            // 4. Photorealistic Heavy Truck Cabin (قمرة قيادة مجسمة)
+            const cabX = bedX + bedW + 12;
+            const cabW = tW - (bedW + 24);
             const cabY = y0;
 
-            tCtx.strokeStyle = wireColor;
-            tCtx.lineWidth = 2;
+            const cabGrad = tCtx.createLinearGradient(cabX, cabY, cabX + cabW, cabY + tH);
+            cabGrad.addColorStop(0, alarm ? 'rgba(127, 29, 29, 0.85)' : 'rgba(14, 42, 71, 0.9)');
+            cabGrad.addColorStop(0.5, alarm ? 'rgba(69, 10, 10, 0.85)' : 'rgba(10, 25, 48, 0.9)');
+            cabGrad.addColorStop(1, '#060b13');
+
+            tCtx.fillStyle = cabGrad;
+            tCtx.strokeStyle = mainBorder;
+            tCtx.lineWidth = 2.4;
+
+            // Sculpted Cabin Shell
             tCtx.beginPath();
-            tCtx.moveTo(cabX, cy - 24);
-            tCtx.lineTo(cabX, cabY + 35);
-            tCtx.lineTo(cabX + 25, cabY); // Aerodynamic roof spoiler
-            tCtx.lineTo(cabX + cabW, cabY);
-            tCtx.lineTo(cabX + cabW, cy - 24);
+            tCtx.moveTo(cabX, cy - 26);
+            tCtx.lineTo(cabX, cabY + 38);
+            tCtx.lineTo(cabX + 28, cabY); // Aerodynamic roof cap
+            tCtx.lineTo(cabX + cabW - 8, cabY);
+            tCtx.lineTo(cabX + cabW, cabY + 18);
+            tCtx.lineTo(cabX + cabW, cy - 26);
             tCtx.closePath();
             tCtx.fill();
             tCtx.stroke();
 
-            // Front Grille & Bullbar Array
-            tCtx.strokeRect(cabX + cabW - 14, cabY + 50, 14, 65);
-            for (let gy = cabY + 55; gy <= cabY + 110; gy += 6) {
+            // Windshield Tinted Glass (Reflective Gradient)
+            const glassGrad = tCtx.createLinearGradient(cabX + 80, cabY + 16, cabX + 140, cabY + 58);
+            glassGrad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+            glassGrad.addColorStop(1, 'rgba(8, 20, 36, 0.85)');
+            tCtx.fillStyle = glassGrad;
+            tCtx.strokeStyle = highlightGlow;
+            tCtx.lineWidth = 1.8;
+
+            tCtx.beginPath();
+            tCtx.moveTo(cabX + 82, cabY + 16);
+            tCtx.lineTo(cabX + cabW - 14, cabY + 16);
+            tCtx.lineTo(cabX + cabW - 8, cabY + 58);
+            tCtx.lineTo(cabX + 78, cabY + 58);
+            tCtx.closePath();
+            tCtx.fill();
+            tCtx.stroke();
+
+            // Driver Side Window
+            tCtx.fillRect(cabX + 22, cabY + 16, 52, 40);
+            tCtx.strokeRect(cabX + 22, cabY + 16, 52, 40);
+
+            // Chrome Radiator Grille Slats
+            tCtx.fillStyle = '#030712';
+            tCtx.fillRect(cabX + cabW - 16, cabY + 54, 16, 68);
+            tCtx.strokeRect(cabX + cabW - 16, cabY + 54, 16, 68);
+            for (let gy = cabY + 60; gy <= cabY + 114; gy += 6) {
+                tCtx.strokeStyle = '#94a3b8';
+                tCtx.lineWidth = 1.6;
                 tCtx.beginPath();
                 tCtx.moveTo(cabX + cabW - 14, gy);
-                tCtx.lineTo(cabX + cabW, gy);
+                tCtx.lineTo(cabX + cabW - 2, gy);
                 tCtx.stroke();
             }
 
-            // Headlights & Fog Lights
-            tCtx.strokeRect(cabX + cabW - 12, cabY + 98, 12, 16);
+            // High-Intensity LED Headlight Clusters
+            tCtx.fillStyle = highlightGlow;
+            tCtx.shadowColor = highlightGlow;
+            tCtx.shadowBlur = 10;
+            tCtx.fillRect(cabX + cabW - 12, cabY + 100, 10, 15);
+            tCtx.shadowBlur = 0;
 
-            // Large Panoramic Windshield & Side Windows
-            tCtx.strokeRect(cabX + 80, cabY + 14, 60, 42); // Front Windshield
-            tCtx.strokeRect(cabX + 20, cabY + 14, 52, 38); // Side Driver Window
-
-            // Twin Vertical Exhaust Stacks with Rain Caps
+            // Dual Heavy-Chrome Exhaust Stacks
             [cabX - 10, cabX - 4].forEach(exX => {
-                tCtx.lineWidth = 3;
+                tCtx.strokeStyle = '#cbd5e1';
+                tCtx.lineWidth = 3.5;
                 tCtx.beginPath();
-                tCtx.moveTo(exX, cy - 24);
+                tCtx.moveTo(exX, cy - 26);
                 tCtx.lineTo(exX, cabY - 18);
                 tCtx.lineTo(exX + 6, cabY - 26);
                 tCtx.stroke();
-                tCtx.lineWidth = 2;
             });
 
-            // Wireframe Matrix across Cabin
-            tCtx.strokeStyle = meshColor;
-            tCtx.lineWidth = 1;
-            for (let mx = cabX + 15; mx < cabX + cabW; mx += 16) {
-                tCtx.beginPath();
-                tCtx.moveTo(mx, cabY + 10);
-                tCtx.lineTo(mx, cy - 24);
-                tCtx.stroke();
-            }
-
-            // Holographic Stencil & Serial
-            tCtx.fillStyle = alarm ? '#f87171' : '#38bdf8';
+            // Factory Stencil Marking
+            tCtx.fillStyle = highlightGlow;
             tCtx.font = 'bold 10px Orbitron, monospace';
-            tCtx.fillText('JIM HEAVY CARGO HAULER X-800', bedX + 18, bedY + 28);
+            tCtx.fillText('JIM HEAVY HAULER PRIME-01', bedX + 20, bedY + 30);
             tCtx.font = '8px monospace';
-            tCtx.fillText('CHASSIS RATING: 200-TON REINFORCED SKELETON', bedX + 18, bedY + 44);
+            tCtx.fillStyle = '#94a3b8';
+            tCtx.fillText('INDUSTRIAL CHASSIS SKELETON SPEC: 200-TON', bedX + 20, bedY + 46);
 
             tCtx.restore();
         }
 
-        // Heavy Industrial 6-Axis Robot Arm (Matching the exact industrial styling of the user image)
+        // Realistic Heavy Industrial Articulated Robots with Solid Shading & Hydraulics
         function drawHeavyRobotArm(baseX, baseY, targetX, targetY, angleMod, dir, label) {
             tCtx.save();
-            const strokeColor = isAlarmMode ? '#ef4444' : '#38bdf8';
-            const hubColor = isAlarmMode ? '#ff4d4d' : '#00d2ff';
-
-            tCtx.strokeStyle = strokeColor;
-            tCtx.fillStyle = 'rgba(12, 24, 44, 0.9)';
-            tCtx.lineWidth = 2.2;
+            const armOutline = isAlarmMode ? '#ef4444' : '#0284c7';
+            const castFill = isAlarmMode ? 'rgba(127, 29, 29, 0.85)' : 'rgba(15, 30, 52, 0.9)';
+            const hubHighlight = isAlarmMode ? '#ff0033' : '#00d2ff';
 
             // 1. Massive Turntable Disc Pedestal Base
+            const baseGrad = tCtx.createLinearGradient(baseX - 40, baseY, baseX + 40, baseY);
+            baseGrad.addColorStop(0, '#0f172a');
+            baseGrad.addColorStop(0.5, isAlarmMode ? '#7f1d1d' : '#0369a1');
+            baseGrad.addColorStop(1, '#0b1120');
+
+            tCtx.fillStyle = baseGrad;
+            tCtx.strokeStyle = armOutline;
+            tCtx.lineWidth = 2.5;
+
             tCtx.beginPath();
-            tCtx.ellipse(baseX, baseY, 38, 16, 0, 0, Math.PI * 2);
+            tCtx.ellipse(baseX, baseY, 42, 17, 0, 0, Math.PI * 2);
             tCtx.fill();
             tCtx.stroke();
 
-            // Lower Collar Hub with Ring Teeth
-            tCtx.strokeRect(baseX - 26, baseY - 24, 52, 24);
-            tCtx.fillRect(baseX - 26, baseY - 24, 52, 24);
+            // Lower Collar Hub with Cooling Fins
+            tCtx.strokeRect(baseX - 28, baseY - 26, 56, 26);
+            tCtx.fillRect(baseX - 28, baseY - 26, 56, 26);
+            for (let fy = baseY - 22; fy < baseY; fy += 5) {
+                tCtx.strokeStyle = 'rgba(255,255,255,0.2)';
+                tCtx.beginPath();
+                tCtx.moveTo(baseX - 25, fy);
+                tCtx.lineTo(baseX + 25, fy);
+                tCtx.stroke();
+            }
 
             // 2. Sculpted Upper Base Cast (Shoulder joint)
             const j1X = baseX;
-            const j1Y = baseY - 26;
+            const j1Y = baseY - 28;
 
             tCtx.beginPath();
-            tCtx.arc(j1X, j1Y, 18, 0, Math.PI * 2);
-            tCtx.fillStyle = '#081426';
+            tCtx.arc(j1X, j1Y, 20, 0, Math.PI * 2);
+            tCtx.fillStyle = '#091424';
             tCtx.fill();
+            tCtx.strokeStyle = armOutline;
             tCtx.stroke();
 
-            // Blue Core Pulse Center
+            // Luminous Axis Servo Core
             tCtx.beginPath();
-            tCtx.arc(j1X, j1Y, 7, 0, Math.PI * 2);
-            tCtx.fillStyle = hubColor;
+            tCtx.arc(j1X, j1Y, 8, 0, Math.PI * 2);
+            tCtx.fillStyle = hubHighlight;
+            tCtx.shadowColor = hubHighlight;
+            tCtx.shadowBlur = 8;
             tCtx.fill();
+            tCtx.shadowBlur = 0;
 
-            // 3. Curved Bicep Arm (Main boom)
-            const l1Len = 95;
+            // 3. Lower Bicep Arm (Main Boom) with Realistic Solid Tapered Beam
+            const l1Len = 100;
             const t1 = (dir === -1 ? -1.9 : -1.25) + Math.sin(angleMod) * 0.12;
             const j2X = j1X + Math.cos(t1) * l1Len;
             const j2Y = j1Y + Math.sin(t1) * l1Len;
 
-            // Arm Structural Shell
-            tCtx.lineWidth = 12;
+            // Hydraulic Cylinder Piston alongside arm
+            tCtx.strokeStyle = '#94a3b8';
+            tCtx.lineWidth = 4;
+            tCtx.beginPath();
+            tCtx.moveTo(j1X + 10 * dir, j1Y);
+            tCtx.lineTo(j2X - 6 * dir, j2Y + 15);
+            tCtx.stroke();
+
+            // Solid Arm Beam
+            tCtx.strokeStyle = castFill;
+            tCtx.lineWidth = 14;
             tCtx.beginPath();
             tCtx.moveTo(j1X, j1Y);
             tCtx.lineTo(j2X, j2Y);
             tCtx.stroke();
 
-            // Wireframe accent line along arm
-            tCtx.strokeStyle = '#ffffff';
-            tCtx.lineWidth = 2;
-            tCtx.beginPath();
-            tCtx.moveTo(j1X, j1Y);
-            tCtx.lineTo(j2X, j2Y);
+            // Arm Edge Highlight
+            tCtx.strokeStyle = armOutline;
+            tCtx.lineWidth = 2.2;
             tCtx.stroke();
 
             // 4. Elbow Articulation Joint
-            tCtx.strokeStyle = strokeColor;
-            tCtx.lineWidth = 2.2;
             tCtx.beginPath();
-            tCtx.arc(j2X, j2Y, 15, 0, Math.PI * 2);
-            tCtx.fillStyle = '#081426';
+            tCtx.arc(j2X, j2Y, 16, 0, Math.PI * 2);
+            tCtx.fillStyle = '#091424';
             tCtx.fill();
             tCtx.stroke();
 
             tCtx.beginPath();
             tCtx.arc(j2X, j2Y, 6, 0, Math.PI * 2);
-            tCtx.fillStyle = hubColor;
+            tCtx.fillStyle = hubHighlight;
             tCtx.fill();
 
             // 5. Forearm Linkage
-            const l2Len = 85;
+            const l2Len = 90;
             const t2 = t1 + (dir === -1 ? 1.45 : -1.35) + Math.cos(angleMod * 1.1) * 0.14;
             const j3X = j2X + Math.cos(t2) * l2Len;
             const j3Y = j2Y + Math.sin(t2) * l2Len;
 
-            tCtx.lineWidth = 8;
+            tCtx.strokeStyle = castFill;
+            tCtx.lineWidth = 9;
             tCtx.beginPath();
             tCtx.moveTo(j2X, j2Y);
             tCtx.lineTo(j3X, j3Y);
             tCtx.stroke();
 
-            // 6. Wrist Tool Hub
+            tCtx.strokeStyle = armOutline;
             tCtx.lineWidth = 2;
+            tCtx.stroke();
+
+            // 6. Wrist Tool Hub
             tCtx.beginPath();
             tCtx.arc(j3X, j3Y, 10, 0, Math.PI * 2);
-            tCtx.fillStyle = hubColor;
+            tCtx.fillStyle = hubHighlight;
             tCtx.fill();
             tCtx.stroke();
 
-            // 7. Heavy Precision End-Effector (Dual Spot-Weld Array & Laser Tip)
-            tCtx.strokeStyle = strokeColor;
-            tCtx.lineWidth = 3;
+            // 7. Heavy Precision End-Effector Tooling with Active Glow
+            tCtx.strokeStyle = '#cbd5e1';
+            tCtx.lineWidth = 3.5;
             tCtx.beginPath();
             tCtx.moveTo(j3X, j3Y);
             tCtx.lineTo(targetX, targetY);
             tCtx.stroke();
 
-            // Tool Nozzle / Electrode Prongs
+            // Electrode Prongs
             tCtx.lineWidth = 2;
+            tCtx.strokeStyle = '#ffffff';
             tCtx.beginPath();
             tCtx.moveTo(targetX - 5, targetY - 5);
             tCtx.lineTo(targetX + 5, targetY + 5);
             tCtx.stroke();
 
-            // Active Laser Targeting Dot
+            // Laser Focus Dot
             tCtx.fillStyle = isAlarmMode ? '#ff0033' : '#00ffff';
+            tCtx.shadowColor = isAlarmMode ? '#ff0033' : '#00ffff';
+            tCtx.shadowBlur = 10;
             tCtx.beginPath();
             tCtx.arc(targetX, targetY, 4, 0, Math.PI * 2);
             tCtx.fill();
+            tCtx.shadowBlur = 0;
 
             tCtx.restore();
         }
