@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>FactoryShield Academic Defense & Thesis Presentation Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 15mm 18mm 15mm;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #0f172a;
+            line-height: 1.6;
+            font-size: 10pt;
+        }
+
+        .cover-header {
+            border-bottom: 3px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cover-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16pt;
+            color: #0284c7;
+            font-weight: 800;
+        }
+        .cover-header p {
+            font-size: 9pt;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .stamp-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 8.5pt;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .title-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid #0284c7;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        .title-box h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12pt;
+            color: #0f172a;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .title-box p {
+            font-size: 10pt;
+            color: #0369a1;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+        }
+
+        h2.section-header {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12pt;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #0284c7;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        h3.sub-header {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11pt;
+            color: #0369a1;
+            margin-top: 14px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        p, ul, ol {
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            padding-left: 22px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+
+        blockquote {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 9.8pt;
+            color: #166534;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8.8pt;
+            margin: 14px 0;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            text-align: left;
+        }
+        th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        tr:nth-child(even) td {
+            background: #fbfcfd;
+        }
+
+        .code-inline {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+        }
+
+        .qa-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+        .qa-question {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #b91c1c;
+            font-size: 10.5pt;
+            margin-bottom: 6px;
+        }
+        .qa-answer {
+            color: #1e293b;
+            font-size: 9.8pt;
+            line-height: 1.6;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-header">
+        <div>
+            <h1>FactoryShield v5.1 Industrial</h1>
+            <p>Official Academic Defense & Presentation Master Guide — Jordan Industrial Manufacturing (JIM)</p>
+        </div>
+        <div>
+            <span class="stamp-badge">Official Academic Defense</span>
+        </div>
+    </div>
+
+    <div class="title-box">
+        <h2>Approved Thesis Title:</h2>
+        <p>FactoryShield: A Multi-Layer Industrial Enterprise Honeypot for Detecting Sensitive Data Exfiltration, Privilege Abuse, and Lateral Movement</p>
+        <small style="color: #64748b; font-weight: 600; margin-top: 4px; display: block;">Multi-Layer Industrial Deception, RBAC Policy Verification, and Automated SOAR Active Defense</small>
+    </div>
+
+    <h2 class="section-header">1. Executive Pitch (First 2 Minutes)</h2>
+    <p>Deliver this opening address with confidence to captivate the examination committee immediately:</p>
+    <blockquote>
+        <strong>"Good morning/afternoon, Dr. [Name] and respected members of the evaluation committee.</strong><br>
+        Our project addresses a critical cybersecurity frontier in the Industry 4.0 era: <strong>the convergence of Information Technology (IT) and Operational Technology (OT) networks</strong>.<br>
+        In modern manufacturing plants, traditional SIEM and signature-based intrusion detection tools suffer from an unbearable 25% False Positive Rate, lacking context regarding legitimate employee departmental roles, and failing to detect adversaries until intellectual property is already compromised.<br>
+        <strong>FactoryShield</strong> introduces a multi-layer cyber deception architecture modeling a realistic manufacturing enterprise: <strong>Jordan Industrial Manufacturing (JIM)</strong>. Adhering to the ISA/IEC 62443 Purdue Model, FactoryShield correlates decoy honeytokens with Role-Based Access Control (RBAC) and lateral movement progression. It achieves <strong>100% precision, 0.0% false positives</strong>, produces explainable forensic verdicts, and executes automated zero-trust containment (SOAR) in sub-milliseconds."
+    </blockquote>
+
+    <h2 class="section-header">2. Enterprise Network Architecture (Purdue Model)</h2>
+    <p>FactoryShield models an authentic manufacturing enterprise partitioned into 4 isolated network tiers adhering to ISA/IEC 62443:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Network Tier</th>
+                <th>Subnet Range</th>
+                <th>Purdue Level</th>
+                <th>Monitored Assets & Decoy Trap Roles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Office Network</strong></td>
+                <td><span class="code-inline">192.168.10.0/24</span></td>
+                <td>Purdue Level 3</td>
+                <td>Workstations across Management, Engineering, HR, and IT (<span class="code-inline">WS-MGMT</span>, <span class="code-inline">WS-ENG</span>, <span class="code-inline">WS-HR</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Engineering Network</strong></td>
+                <td><span class="code-inline">192.168.20.0/24</span></td>
+                <td>Purdue Level 2.5 (DMZ)</td>
+                <td>CAD vault blueprint repository and CAD archive FTP trap (<span class="code-inline">cad-srv01</span>, <span class="code-inline">cad-repo01</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Production OT Network</strong></td>
+                <td><span class="code-inline">192.168.30.0/24</span></td>
+                <td>Purdue Level 1 & 2</td>
+                <td>Production database (<span class="code-inline">db-prod01</span>), SCADA HMI dashboard (<span class="code-inline">hmi-prod01</span>), and PLC (<span class="code-inline">plc-sim01</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Security Monitoring Tier</strong></td>
+                <td><span class="code-inline">192.168.99.0/24</span></td>
+                <td>Isolated SOC</td>
+                <td>Central correlation engine, forensics database, and web dashboard (<span class="code-inline">sec-mon01:5000</span>)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-header">3. Synthetic Honeytokens & Decoys Inventory</h2>
+    <p>FactoryShield deploys <strong>8 synthetic canary honeytokens</strong> organically integrated into enterprise workflows:</p>
+    <ul>
+        <li><strong>File Canary (Confidential Blueprint):</strong> Proprietary CAD turbine model (<span class="code-inline">Turbine_Rotor_Gen4_Confidential_Blueprints.dwg</span>).</li>
+        <li><strong>File Canary (Emergency Safety Spec):</strong> Hydraulic press interlock bypass spec (<span class="code-inline">Hydraulic_Press_Bypass_Safety_Specification.pdf</span>).</li>
+        <li><strong>Database Canary (R&D Formulation Table):</strong> Fake alloy chemical formulations (<span class="code-inline">secret_rnd_formulations</span>).</li>
+        <li><strong>Database Canary (Ghost Production Row):</strong> Fake production line batch (<span class="code-inline">LINE-07-BLACK-PROJECT</span>).</li>
+        <li><strong>Account Canary (Backup Service Account):</strong> Unused automated backup account (<span class="code-inline">svc_eng_backup</span>).</li>
+        <li><strong>Account Canary (Inactive Auditor):</strong> Inactive third-party contractor account (<span class="code-inline">w.abdallah_consultant</span>).</li>
+        <li><strong>API Canary (Embedded Secret Key):</strong> Synthetic API token in internal configuration file.</li>
+        <li><strong>Industrial Modbus Canary:</strong> Decoy Holding Register <span class="code-inline">40108</span> for hydraulic emergency safety override.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-header">4. Deterministic Explainable Scoring Engine (R1 – R5)</h2>
+    <p>The correlation engine evaluates 5 deterministic rules, calculating a composite risk score (0 to 100):</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Rule</th>
+                <th>Evaluation Condition</th>
+                <th>Points</th>
+                <th>Security Context & Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>R1</strong></td>
+                <td>Canary Triggered</td>
+                <td><strong>+40</strong></td>
+                <td>Access or query touching any registered file, database row, account, or API canary.</td>
+            </tr>
+            <tr>
+                <td><strong>R2</strong></td>
+                <td>Privilege Abuse</td>
+                <td><strong>+20</strong></td>
+                <td>Employee attempting to access resources outside their departmental RBAC role.</td>
+            </tr>
+            <tr>
+                <td><strong>R3</strong></td>
+                <td>Cross-Department Sequence</td>
+                <td><strong>+15</strong></td>
+                <td>Rapid sequential traversal across distinct corporate departments without administrative justification.</td>
+            </tr>
+            <tr>
+                <td><strong>R4</strong></td>
+                <td>Data Exfiltration Indicator</td>
+                <td><strong>+20</strong></td>
+                <td>Access to confidential assets followed by bulk synthetic archive export or data staging.</td>
+            </tr>
+            <tr>
+                <td><strong>R5</strong></td>
+                <td>Lateral Movement Pivot</td>
+                <td><strong>+20</strong></td>
+                <td>Multi-hop session progression where an intermediate target becomes the source for subsequent hops.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Severity Classification:</strong> Low (0-29) | Medium (30-59) | High (60-79) | <strong>Critical (80-100)</strong> &rarr; Triggers automated SOAR containment.</p>
+
+    <h2 class="section-header">5. Defense-Grade Features (Key Differentiators)</h2>
+
+    <h3 class="sub-header">A. Native Modbus TCP ICS Trap (Port 502 / 5502)</h3>
+    <p>Operates a raw socket Modbus server supporting MBAP headers, FC 0x01 (Coils), FC 0x03 (Holding Registers), and FC 0x2B (Device Identification). It emulates a genuine <strong>Siemens SIMATIC S7-1200 CPU 1214C</strong>, deceiving industrial scanners such as Nmap and Metasploit while capturing safety register probes.</p>
+
+    <h3 class="sub-header">B. Automated SOAR & Active Defense Containment</h3>
+    <p>Critical incidents (&ge; 80 score) trigger automated containment in sub-milliseconds:</p>
+    <ul>
+        <li><strong>Host Isolation:</strong> Quarantines the source workstation via perimeter firewall rules.</li>
+        <li><strong>Account Revocation:</strong> Instantly disables compromised IAM/Active Directory accounts.</li>
+        <li><strong>SOC Webhook Alert:</strong> Dispatches JSON incident payloads to incident response channels.</li>
+    </ul>
+
+    <h3 class="sub-header">C. MITRE ATT&CK Matrix & ICS Heatmap Alignment</h3>
+    <p>Formally maps detected behaviors to Enterprise and ICS TTPs (<span class="code-inline">T0882</span>, <span class="code-inline">T0855</span>, <span class="code-inline">T0812</span>, <span class="code-inline">T1078</span>, <span class="code-inline">T1021</span>, <span class="code-inline">T1048</span>), complete with an interactive dashboard heatmap providing specific remediation recommendations.</p>
+
+    <h3 class="sub-header">D. Raw PCAP Network Capture Generation</h3>
+    <p>Synthesizes valid <span class="code-inline">.pcap</span> network captures for every incident. Analysts and examiners can inspect TCP handshakes, payload bytes, and Modbus queries directly in <strong>Wireshark</strong>.</p>
+
+    <h3 class="sub-header">E. Official CSIRT Forensic Incident PDF Report</h3>
+    <p>Generates an official CSIRT report featuring a <strong>SHA-256 Cryptographic Evidence Seal</strong> (ensuring digital chain of custody), bilingual executive summaries, chronological timeline, and formal sign-off lines.</p>
+
+    <h3 class="sub-header">F. Interactive Attack Path Visualization Graph</h3>
+    <p>A visual dynamic canvas highlighting traversed enterprise nodes (<span class="code-inline">WS-ENG-01 ➔ cad-srv01 ➔ plc-sim01</span>) with red glowing pulses across the Purdue Model hierarchy.</p>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-header">6. Empirical Evaluation Benchmark (100 Scenarios)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Academic Metric</th>
+                <th>Baseline (Isolated Rules)</th>
+                <th>FactoryShield (Correlated Engine)</th>
+                <th>Improvement & Scientific Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Precision</strong></td>
+                <td>85.07%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+14.93% (Zero false alarms on legitimate operations)</td>
+            </tr>
+            <tr>
+                <td><strong>Recall</strong></td>
+                <td>95.00%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+5.00% (Complete coverage of all 60 attack variants)</td>
+            </tr>
+            <tr>
+                <td><strong>F1-Score</strong></td>
+                <td>89.76%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+10.24% (Optimal harmonic balance)</td>
+            </tr>
+            <tr>
+                <td><strong>False Positive Rate (FPR)</strong></td>
+                <td>25.00% (10 False Alarms)</td>
+                <td><strong>0.00% (Zero False Alarms)</strong></td>
+                <td>Complete eradication of benign employee false alerts</td>
+            </tr>
+            <tr>
+                <td><strong>Avg Latency</strong></td>
+                <td>0.007 ms</td>
+                <td><strong>0.052 ms</strong></td>
+                <td>Sub-millisecond real-time deterministic computation</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-header">7. Step-by-Step Live Demo Presentation Script</h2>
+    <ol>
+        <li>Navigate to <span class="code-inline">http://127.0.0.1:5000</span> and authenticate using <span class="code-inline">admin</span> / <span class="code-inline">admin123</span>.</li>
+        <li>Present the 4-tier Purdue topology, active decoys inventory, and MITRE heatmap.</li>
+        <li>Click <strong>`Modbus ICS Attack`</strong> on the simulator toolbar:
+            <ul>
+                <li>Show the glowing red trajectory illuminating across the Purdue graph (<span class="code-inline">WS-ENG-01 ➔ cad-srv01 ➔ plc-sim01</span>).</li>
+                <li>Point to the risk score jumping to <strong>95/100 (Critical)</strong>.</li>
+                <li>Highlight the <strong>SOAR Auto-Contained</strong> badge and the quarantined workstation in the active defense panel.</li>
+            </ul>
+        </li>
+        <li>Click <strong>`📄 Export Forensic Report (PDF)`</strong> to display the SHA-256 tamper-evident sealed report.</li>
+        <li>Click <strong>`💾 Download PCAP`</strong> and open the capture in Wireshark to verify genuine packet frames.</li>
+        <li>Click <strong>`Run 100-Scenario Academic Benchmark`</strong> to generate the empirical evaluation table live.</li>
+    </ol>
+
+    <h2 class="section-header">8. Examiners' Q&A Defense Strategy</h2>
+
+    <div class="qa-card">
+        <div class="qa-question">Q1: Why choose a Deterministic Rule Engine over Machine Learning?</div>
+        <div class="qa-answer">
+            <strong>Defense Answer:</strong> "In critical industrial infrastructures (OT) and digital forensics, machine learning acts as an <em>opaque black box</em> whose decisions cannot be audited or legally presented as admissible evidence in court. Furthermore, ML classifiers inherently produce false positives that could mistakenly shut down active assembly lines. A deterministic engine evaluating honeytokens provides 100% precision, zero false alarms, and legally explainable evidence."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">Q2: How do you prevent sophisticated adversaries from fingerprinting and avoiding the honeypots?</div>
+        <div class="qa-answer">
+            <strong>Defense Answer:</strong> "Our deception assets are <em>organically embedded</em> inside legitimate infrastructure. The decoy CAD files reside within the actual blueprint vault alongside valid drawings, and our Modbus socket server returns authentic Siemens S7-1200 hardware identifiers and dynamic temperature telemetry. An attacker scanning the subnet cannot differentiate the decoy from legitimate controllers."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">Q3: What happens if an authorized employee opens a Canary file accidentally? Are they quarantined?</div>
+        <div class="qa-answer">
+            <strong>Defense Answer:</strong> "No. Touching a canary in isolation triggers Rule R1 (+40 points), placing the incident at <em>Medium</em> severity. Automated SOAR containment requires a <em>Critical score (&ge; 80)</em>. Quarantine is only triggered if the access is accompanied by RBAC violations, multi-hop pivoting, and data exfiltration—protecting innocent employees from accidental disruptions."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">Q4: What is your primary academic and practical research contribution?</div>
+        <div class="qa-answer">
+            <strong>Defense Answer:</strong> "1. Developing the first integrated multi-layer industrial honeypot combining IT and Purdue OT tiers tailored to the manufacturing sector.<br>
+            2. Introducing an explainable correlation engine combining RBAC context and multi-hop pivot tracking that eliminated false alarms (from 25% down to 0.0%).<br>
+            3. Providing an end-to-end active defense architecture featuring automated SOAR containment, Wireshark PCAP generation, and MITRE ATT&CK-aligned CSIRT reporting."
+        </div>
+    </div>
+
+</body>
+</html>

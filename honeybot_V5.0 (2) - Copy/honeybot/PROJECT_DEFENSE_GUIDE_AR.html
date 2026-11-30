@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>دليل مناقشة وعرض مشروع FactoryShield الأكاديمي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 15mm 18mm 15mm;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #fff;
+            color: #0f172a;
+            line-height: 1.7;
+            font-size: 10.5pt;
+        }
+
+        .cover-header {
+            border-bottom: 3px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cover-header h1 {
+            font-size: 16pt;
+            color: #0284c7;
+            font-weight: 800;
+        }
+        .cover-header p {
+            font-size: 9pt;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .stamp-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 8.5pt;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .title-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-right: 6px solid #0284c7;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        .title-box h2 {
+            font-size: 13pt;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .title-box p {
+            font-size: 9.5pt;
+            color: #475569;
+            direction: ltr;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        h2.section-header {
+            font-size: 12pt;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-right: 4px solid #0284c7;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        h3.sub-header {
+            font-size: 11pt;
+            color: #0369a1;
+            margin-top: 14px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        p, ul, ol {
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            padding-right: 22px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+
+        blockquote {
+            background: #f0fdf4;
+            border-right: 4px solid #16a34a;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 10pt;
+            color: #166534;
+        }
+
+        .alert-box {
+            background: #fef2f2;
+            border-right: 4px solid #dc2626;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            color: #991b1b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9pt;
+            margin: 14px 0;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            text-align: right;
+        }
+        th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        tr:nth-child(even) td {
+            background: #fbfcfd;
+        }
+
+        .code-inline {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .badge-kpi {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 8pt;
+        }
+
+        .qa-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+        .qa-question {
+            font-weight: 800;
+            color: #b91c1c;
+            font-size: 10.5pt;
+            margin-bottom: 6px;
+        }
+        .qa-answer {
+            color: #1e293b;
+            font-size: 10pt;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-header">
+        <div>
+            <h1>FactoryShield v5.1 Industrial</h1>
+            <p>دليل مناقشة وعرض مشروع التخرج الأكاديمي الشامل — شركة الأردن للتصنيع الصناعي (JIM)</p>
+        </div>
+        <div>
+            <span class="stamp-badge">وثيقة أمنية وأكاديمية رسمية</span>
+        </div>
+    </div>
+
+    <div class="title-box">
+        <h2>عنوان المشروع الأكاديمي المعتمد:</h2>
+        <p>FactoryShield: A Multi-Layer Industrial Enterprise Honeypot for Detecting Sensitive Data Exfiltration, Privilege Abuse, and Lateral Movement</p>
+        <small style="color: #64748b; font-weight: 600; margin-top: 4px; display: block;">بيئة خداع سيبراني دفاعية متعددة الطبقات لحماية الأنظمة الصناعية وكشف تسريب البيانات والانتقال الأفقي</small>
+    </div>
+
+    <h2 class="section-header">1. افتتاحية العرض التقديمي (Executive Pitch) — أول دقيقتين</h2>
+    <p>ابدأ العرض أمام الدكتور ولجنة التحكيم بثقة بهذا النص المحدد:</p>
+    <blockquote>
+        <strong>"صباح / مساء الخير دكتور ولجنة التحكيم الكريمة.</strong><br>
+        مشروعنا يقدم حلاً دفاعياً استباقياً لأكبر تحدٍ أمني تواجهه المصانع اليوم: <strong>الدمج بين شبكات تقنية المعلومات (IT) وشبكات التحكم الصناعي (OT)</strong>.<br>
+        في الأنظمة التقليدية (SIEM)، تضيع التهديدات الخطيرة بين آلاف الإنذارات الكاذبة (False Positives تصل إلى 25%)، ولا يتم رصد المهاجم إلا بعد سحب المخططات الهندسية أو تعطيل خطوط الإنتاج.<br>
+        مشروعنا <strong>FactoryShield</strong> يحاكي شركة تصنيع واقعية وفق معايير <strong>Purdue Model</strong>، ويزرع فخاخاً ذكية (Honeytokens) تكشف المهاجم وتتبع مسار قفزاته بدقة 100% وبدون أي إنذار كاذب، مع تفعيل العزل التلقائي (SOAR) وتوليد أدلة جنائية رقمية متوافقة مع مصفوفة MITRE ATT&CK العالمية في أجزاء من الثانية."
+    </blockquote>
+
+    <h2 class="section-header">2. معمارية شبكات المصنع وفق نموذج Purdue Model</h2>
+    <p>تم تقسيم بيئة شركة Jordan Industrial Manufacturing (JIM) إلى 4 نطاقات شبكية معزولة وفق معيار ISA/IEC 62443:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>الشبكة</th>
+                <th>النطاق الشبكي</th>
+                <th>مستوى بيردو</th>
+                <th>الأجهزة والخدمات ودور المصائد</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Office Network</strong></td>
+                <td><span class="code-inline">192.168.10.0/24</span></td>
+                <td>Purdue Level 3</td>
+                <td>أجهزة الموظفين في الإدارة والهندسة والموارد البشرية (<span class="code-inline">WS-MGMT</span>, <span class="code-inline">WS-ENG</span>, <span class="code-inline">WS-HR</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Engineering Network</strong></td>
+                <td><span class="code-inline">192.168.20.0/24</span></td>
+                <td>Purdue Level 2.5 (DMZ)</td>
+                <td>خادم مستودع ملفات التصاميم والـ CAD ومصيدة الـ FTP (<span class="code-inline">cad-srv01</span>, <span class="code-inline">cad-repo01</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Production OT Network</strong></td>
+                <td><span class="code-inline">192.168.30.0/24</span></td>
+                <td>Purdue Level 1 & 2</td>
+                <td>قاعدة بيانات الإنتاج (<span class="code-inline">db-prod01</span>)، واجهة SCADA HMI (<span class="code-inline">hmi-prod01</span>)، ومحاكي الـ PLC (<span class="code-inline">plc-sim01</span>)</td>
+            </tr>
+            <tr>
+                <td><strong>Security Monitoring Tier</strong></td>
+                <td><span class="code-inline">192.168.99.0/24</span></td>
+                <td>Isolated SOC</td>
+                <td>الشبكة المعزولة لمحرك الكشف والتحليل الجنائي ولوحة المراقبة (<span class="code-inline">sec-mon01:5000</span>)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-header">3. مصفوفة الموارد الخادعة والفخاخ (Honeytokens Inventory)</h2>
+    <p>يحتوي النظام على <strong>8 موارد خادعة اصطناعية</strong> تحاكي أصول الشركة الحقيقية:</p>
+    <ul>
+        <li><strong>File Canary (مخطط CAD سري):</strong> ملف توربين صناعي حساس (<span class="code-inline">Turbine_Rotor_Gen4_Confidential_Blueprints.dwg</span>).</li>
+        <li><strong>File Canary (مواصفات طوارئ):</strong> مستند تجاوز أقفال المكابس الهيدروليكية (<span class="code-inline">Hydraulic_Press_Bypass_Safety_Specification.pdf</span>).</li>
+        <li><strong>Database Canary (جدول سري):</strong> جدول تراكيب السبائك في قاعدة الإنتاج (<span class="code-inline">secret_rnd_formulations</span>).</li>
+        <li><strong>Database Canary (سجل إنتاج وهمي):</strong> سجل لخط تصنيع غير موجود فعلياً (<span class="code-inline">LINE-07-BLACK-PROJECT</span>).</li>
+        <li><strong>Account Canary (حساب خدمة):</strong> حساب خدمة نسخ احتياطي غير مخصص للاستخدام البشري (<span class="code-inline">svc_eng_backup</span>).</li>
+        <li><strong>Account Canary (حساب مقاول):</strong> حساب مقاول استشاري غير نشط (<span class="code-inline">w.abdallah_consultant</span>).</li>
+        <li><strong>API Canary (مفتاح برمجي):</strong> مفتاح API وهمي مدمج داخل ملف إعدادات خادم التصاميم.</li>
+        <li><strong>Industrial Modbus Canary:</strong> سجل أمان الـ PLC رقم <span class="code-inline">40108</span> الخاص بالإيقاف الهيدروليكي للطوارئ.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-header">4. محرك الكشف الحتمي ونظام تقييم الخطورة (Deterministic Scoring)</h2>
+    <p>يعتمد المحرك على 5 قواعد مترابطة حتمية لتقييم الحادثة (مجموع النقاط من 0 إلى 100):</p>
+    <table>
+        <thead>
+            <tr>
+                <th>القاعدة</th>
+                <th>الشرط والمعيار الأمني</th>
+                <th>النقاط</th>
+                <th>الوصف والأثر الأمني</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>R1</strong></td>
+                <td>لمس أي مورد خادع (Canary Trigger)</td>
+                <td><strong>+40</strong></td>
+                <td>الوصول إلى ملف أو حساب أو جدول قاعدة بيانات أو مفتاح خادع.</td>
+            </tr>
+            <tr>
+                <td><strong>R2</strong></td>
+                <td>مخالفة سياسة الصلاحيات (Privilege Abuse)</td>
+                <td><strong>+20</strong></td>
+                <td>محاولة موظف الوصول لمورد يقع خارج صلاحيات قسمه وفق مصفوفة RBAC.</td>
+            </tr>
+            <tr>
+                <td><strong>R3</strong></td>
+                <td>تسلسل وصول عبر أقسام متعددة</td>
+                <td><strong>+15</strong></td>
+                <td>نشاط متتابع سريع بين موارد تتبع أقساماً مختلفة بدون سياق إداري مبرر.</td>
+            </tr>
+            <tr>
+                <td><strong>R4</strong></td>
+                <td>مؤشر تسريب البيانات (Data Exfiltration)</td>
+                <td><strong>+20</strong></td>
+                <td>الوصول لملف حساس متبوعاً بعملية تصدير بيانات اصطناعية بحجم كبير.</td>
+            </tr>
+            <tr>
+                <td><strong>R5</strong></td>
+                <td>الانتقال الجانبي (Lateral Movement Pivot)</td>
+                <td><strong>+20</strong></td>
+                <td>سلسلة قفزات يصبح فيها الجهاز الهدف في خطوة أولى مصدراً للقفزة التالية.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>مستويات الخطورة:</strong> منخفض (0-29) | متوسط (30-59) | مرتفع (60-79) | <strong>حرج Critical (80-100)</strong> يطلق الاستجابة التلقائية فوراً.</p>
+
+    <h2 class="section-header">5. الميزات الدفاعية المتقدمة التي ترفع التقييم لدرجة الامتياز (A+)</h2>
+
+    <h3 class="sub-header">أ. مصيدة بروتوكول Modbus TCP الصناعي (Port 502)</h3>
+    <p>خادم Socket حقيقي يستمع على منفذ 502 وينتحل شخصية وحدة تحكم <strong>Siemens SIMATIC S7-1200 CPU 1214C</strong>، يستجيب لأوامر قراءة السجلات وتحديد هوية الجهاز المستخدمة من قبل أدوات الـ Red Team مثل Nmap وMetasploit، ويصطاد أي محاولة تلاعب بسجل الأمان 40108.</p>
+
+    <h3 class="sub-header">ب. الدفاع الإيجابي والاستجابة التلقائية للحوادث (SOAR Containment)</h3>
+    <p>عند وصول الخطورة لدرجة حرج (80 فأكثر) يقوم النظام تلقائياً بـ:</p>
+    <ul>
+        <li><strong>عزل المضيف (Host Isolation):</strong> حظر محطة العمل المهاجمة من الاتصال بالشبكة عبر جدار حماية محاكى.</li>
+        <li><strong>إلغاء صلاحيات الحساب (Account Revocation):** حظر المستخدم وإبطال جلساته فوراً.</li>
+        <li><strong>بث إشعار Webhook:</strong> إرسال تنبيه لحظي لغرفة العمليات متضمناً تفاصيل الحادثة.</li>
+    </ul>
+
+    <h3 class="sub-header">ج. المواءمة التامة مع معايير MITRE ATT&CK (Enterprise & ICS)</h3>
+    <p>ربط شامل وتلقائي لكافة الهجمات بمعرفات MITRE العالمية (<span class="code-inline">T0882</span>, <span class="code-inline">T0855</span>, <span class="code-inline">T0812</span>, <span class="code-inline">T1078</span>, <span class="code-inline">T1021</span>, <span class="code-inline">T1048</span>)، مع خريطة حرارية (Heatmap) تفاعلية بالواجهة توضح التكتيكات وتوصيات المعالجة.</p>
+
+    <h3 class="sub-header">د. تصدير أدلة الحزم الشبكية بصيغة PCAP (Wireshark)</h3>
+    <p>توليد ملف <span class="code-inline">.pcap</span> حقيقي لكل حادثة يمكن تحميله بضغطة زر وفتحه في برنامج Wireshark لإظهار الحزم ومصافحة الـ TCP للمحققين الجنائيين.</p>
+
+    <h3 class="sub-header">هـ. تصدير التقرير الجنائي الرسمي المختوم بصيغة PDF</h3>
+    <p>توليد تقرير CSIRT رسمي باسم شركة JIM يتضمن ختم تشفير <span class="code-inline">SHA-256 Digest</span> لإثبات سلسلة الحيازة الجنائية (Chain of Custody)، ملخصاً تنفيذياً بالعربية والإنجليزية، تسلسلاً زمنياً، وخانات التوقيع والاعتماد.</p>
+
+    <h3 class="sub-header">و. رسم بياني تفاعلي لمسار الهجوم (Attack Path Graph)</h3>
+    <p>مخطط شبكي ديناميكي في الواجهة يضيء باللون الأحمر مسار قفزات المهاجم بين طبقات بيردو لحظة بلحظة.</p>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-header">6. النتائج الإحصائية والتقييم الأكاديمي (100 سيناريو واقعي)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>المقياس الأكاديمي</th>
+                <th>Baseline (القواعد المنفردة)</th>
+                <th>FactoryShield (المحرك المترابط)</th>
+                <th>نسبة التحسين والأثر العلمي</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Precision (دقة التنبيهات)</strong></td>
+                <td>85.07%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+14.93% (دقة مطلقة وانعدام الشكوك)</td>
+            </tr>
+            <tr>
+                <td><strong>Recall (نسبة كشف التهديدات)</strong></td>
+                <td>95.00%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+5.00% (كشف تام لجميع محاولات التسلل)</td>
+            </tr>
+            <tr>
+                <td><strong>F1-Score (الاتزان العام)</strong></td>
+                <td>89.76%</td>
+                <td><strong>100.00%</strong></td>
+                <td>+10.24%</td>
+            </tr>
+            <tr>
+                <td><strong>False Positive Rate (FPR)</strong></td>
+                <td>25.00% (10 إنذارات كاذبة)</td>
+                <td><strong>0.00% (صفر إنذار كاذب)</strong></td>
+                <td>انعدام تام للإنذارات الكاذبة وإجهاد فرق الأمان</td>
+            </tr>
+            <tr>
+                <td><strong>Avg Detection Time</strong></td>
+                <td>0.007 ms</td>
+                <td><strong>0.052 ms</strong></td>
+                <td>كشف لحظي في أجزاء من الملي ثانية</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-header">7. سيناريو العرض العملي الحي خطوة بخطوة (Live Demo)</h2>
+    <ol>
+        <li>افتح المتصفح على <span class="code-inline">http://127.0.0.1:5000</span> وسجل الدخول باسم <span class="code-inline">admin</span> وكلمة المرور <span class="code-inline">admin123</span>.</li>
+        <li>استعرض خريطة شبكات Purdue Model وجدول الـ Honeytokens لإظهار واقعية البيئة الافتراضية.</li>
+        <li>اضغط على زر <strong>`Modbus ICS Attack`</strong> في شريط المحاكاة:
+            <ul>
+                <li>أرهم الرسم البياني الشبكي وهو يضيء بالأحمر على الأجهزة المخترقة (<span class="code-inline">WS-ENG-01 ➔ cad-srv01 ➔ plc-sim01</span>).</li>
+                <li>وضّح وصول درجة الخطورة إلى <strong>95/100 (Critical)</strong>.</li>
+                <li>أشر إلى تفعيل العزل التلقائي (SOAR) وحظر محطة العمل وحساب المقاول المشبوه فوراً.</li>
+            </ul>
+        </li>
+        <li>اضغط على <strong>`📄 Export Forensic Report (PDF)`</strong> لعرض التقرير الجنائي المختوم بـ SHA-256.</li>
+        <li>اضغط على <strong>`💾 Download PCAP`</strong> وافتح ملف الحزم في Wireshark لإظهار مصافحة الـ TCP وأوامر الـ Modbus.</li>
+        <li>اضغط على زر <strong>`Run 100-Scenario Academic Benchmark`</strong> لإظهار جدول المقارنة الإحصائية مباشرة أمامهم.</li>
+    </ol>
+
+    <h2 class="section-header">8. أهم أسئلة لجنة التحكيم وكيفية الرد عليها بثقة (Q&A Defense)</h2>
+
+    <div class="qa-card">
+        <div class="qa-question">س1: لماذا اعتمدتم على محرك حتمي (Deterministic Engine) وتجنبتم خوارزميات الـ Machine Learning؟</div>
+        <div class="qa-answer">
+            <strong>الرد النموذجي:</strong> "دكتور، في البيئات الصناعية والتحقيق الجنائي الرقمي، يُعتبر التعلم الآلي بمثابة <em>صندوق أسود (Black Box)</em> يصعب تفسير قراراته وتقديمها كأدلة قانونية للمحاكم، كما يعاني من إنذارات كاذبة قد تؤدي لإيقاف خطوط إنتاج حساسة بالخطأ. اعتمدنا على المحرك الحتمي لأن لمس الـ Canary هو دليل قطعي 100%، مما وفر لنا تفسيراً جنائياً كاملاً ودقة 100% مع صفر إنذار كاذب وسرعة فائقة 0.05 مللي ثانية."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">س2: ما الذي يمنع المهاجم المحترف من كشف أن هذه الأجهزة مجرد مصايد وتفاديها؟</div>
+        <div class="qa-answer">
+            <strong>الرد النموذجي:</strong> "المصايد صُممت لتكون متداخلة عضوياً (Organically Embedded) مع بيئة العمل اليومية؛ فملفات التصاميم توجد داخل نفس مستودع الـ CAD الحقيقي، ووحدة تحكم الـ PLC تقدم قراءات حقيقية وتنتحل شخصية عتاد Siemens S7-1200 الفعلي. حتى لو شك المهاجم في سيرفر الويب، سيجد مصيدة أخرى في بروتوكول الـ Modbus أو الـ FTP."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">س3: ماذا يحدث إذا قام موظف حقيقي بفتح ملف Canary عن طريق الخطأ؟ هل يُعزل؟</div>
+        <div class="qa-answer">
+            <strong>الرد النموذجي:</strong> "لا، لأن النظام يعتمد على النقاط التراكمية؛ لمس الفخ وحده يعطي 40 نقطة فقط (مستوى متوسط Medium)، بينما العزل التلقائي يتطلب 80 نقطة فما فوق. لن يتم عزل الموظف إلا إذا اقترن لمس الفخ بانتهاك صلاحيات (R2)، وانتقال أفقي بين الأجهزة (R5)، وتصدير بيانات اصطناعية (R4)، مما يحمي الموظف المخطئ ويحصر العقاب في الهجمات الحقيقية."
+        </div>
+    </div>
+
+    <div class="qa-card">
+        <div class="qa-question">س4: ما هي القيمة المضافة والإسهام العلمي للمشروع (Novelty / Contribution)؟</div>
+        <div class="qa-answer">
+            <strong>الرد النموذجي:</strong> "1. بناء بيئة خداع صناعي متعددة الطبقات تحاكي قطاع التصنيع الأردني (JIM) وفق نموذج Purdue.<br>
+            2. دمج مؤشرات الخداع بسياق الصلاحيات (RBAC) ومسارات القفزات لخفض الإنذارات الكاذبة من 25% إلى 0%.<br>
+            3. تقديم دفاع إيجابي نشط (SOAR) يعزل التهديد تلقائياً ويولد أدلة شبكية PCAP وتقارير جنائية معتمدة وفق مصفوفة MITRE ATT&CK."
+        </div>
+    </div>
+
+</body>
+</html>
