@@ -1,0 +1,47 @@
+:root {
+    --fs-bg: #0b1220;
+    --fs-panel: #111c2d;
+    --fs-panel-raised: #172538;
+    --fs-border: #2b3b50;
+    --fs-text: #edf3f8;
+    --fs-muted: #a8b7c8;
+    --fs-cyan: #63b3d0;
+    --fs-green: #58ad83;
+    --fs-amber: #e3b24f;
+    --fs-red: #d96862;
+    color-scheme: dark;
+}
+
+body { background-color: var(--fs-bg) !important; color: var(--fs-text) !important; font-family: Inter, "Segoe UI", sans-serif !important; line-height: 1.5; }
+body::after { opacity: .1 !important; }
+h1,h2,h3,h4,.plant-title,.panel-title,.incident-title { font-family: Inter, "Segoe UI", sans-serif !important; letter-spacing: normal !important; }
+.hmi-container, .plc-chassis, .box, .container { background: var(--fs-panel) !important; border: 1px solid var(--fs-border) !important; border-radius: 10px !important; box-shadow: 0 12px 30px rgba(0,0,0,.24) !important; }
+.hmi-top, .plc-header, .hdr { background: #152337 !important; border-bottom-color: var(--fs-cyan) !important; }
+.hmi-badge, .status-pill, .badge { box-shadow: none !important; letter-spacing: .03em; }
+.simulation-tag { display:inline-flex; align-items:center; padding:.3rem .6rem; border:1px solid #40586a; border-radius:5px; color:#b1c8d5; background:#142335; font:600 .76rem Inter, sans-serif; }
+.telemetry-panel-heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:.8rem; color:#d6e4eb; font-size:.78rem; font-weight:700; letter-spacing:.05em; }
+.telemetry-panel-heading span:last-child { color:var(--fs-muted); font-weight:500; letter-spacing:0; }
+.hmi-container h1, .plc-chassis h1, .container h1 { color: #b9d9e5 !important; }
+.stat-box, .telemetry-card, .auth-form, .login-box, .table-wrap { background: #0e1827 !important; border-color: var(--fs-border) !important; }
+.stat-box small, .telemetry-card small, .meta, th, label { color: var(--fs-muted) !important; }
+.stat-box strong, .telemetry-card strong { color: #b9d9e5 !important; }
+button, .btn-ctrl, .btn-poll, .action-btn, .btn-gradient { min-height: 40px; border: 1px solid #41657a !important; border-radius: 6px !important; background: #1c4053 !important; color: #eff7fa !important; box-shadow: none !important; font: 600 .9rem Inter, "Segoe UI", sans-serif !important; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+button:hover, .btn-ctrl:hover, .btn-poll:hover, .action-btn:hover, .btn-gradient:hover { background: #26566d !important; border-color: var(--fs-cyan) !important; transform: translateY(-1px); }
+.stage-container .hotspot { min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border: 2px solid #74b6cb !important; border-radius: 50% !important; background: rgba(43,104,128,.32) !important; color: transparent !important; box-shadow: 0 0 0 4px rgba(99,179,208,.1) !important; }
+.stage-container .hotspot-large { width: 50px; height: 50px; border-style: solid !important; }
+.btn-canary-trip, .btn-action.danger { background: #702f35 !important; border-color: #a74f52 !important; }
+.btn-canary-trip:hover, .btn-action.danger:hover { background: #8d3b3f !important; border-color: var(--fs-red) !important; }
+#liveAlertBar { background:#633238 !important; border:1px solid #a75156 !important; box-shadow:0 8px 26px rgba(0,0,0,.35) !important; font-family:Inter,"Segoe UI",sans-serif !important; }
+input, select { background: #0b1422 !important; color: var(--fs-text) !important; border: 1px solid #3b4d63 !important; border-radius: 6px !important; min-height: 40px; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--fs-cyan) !important; outline-offset: 2px; }
+table th { background: #17263a !important; }
+table th, table td { border-color: #2a3b50 !important; }
+a { color: #84c8de; }
+@media (max-width: 700px) {
+    body { padding: .75rem !important; }
+    .hmi-top, .plc-header, .hdr { align-items: flex-start !important; flex-wrap: wrap; gap: .75rem; padding: 1rem !important; }
+    .hmi-container, .plc-chassis, .box, .container { width: 100%; }
+    .table-wrap { overflow-x: auto; }
+    table { min-width: 620px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

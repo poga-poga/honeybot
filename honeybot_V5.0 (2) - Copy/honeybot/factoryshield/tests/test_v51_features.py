@@ -23,6 +23,49 @@ class TestV51AdvancedFeatures(unittest.TestCase):
     def setUp(self):
         self.app = app.test_client()
 
+    def test_sessions_api_requires_an_authenticated_session(self):
+        response = self.app.get("/api/sessions")
+        self.assertEqual(response.status_code, 401)
+
+    def test_sessions_api_groups_events_without_exposing_credentials(self):
+        original_history = list(detector_engine.incidents_history)
+        self.addCleanup(setattr, detector_engine, "incidents_history", original_history)
+        detector_engine.incidents_history = [{
+            "incident_id": "TEST-SESSION-1",
+            "session_id": "TEST-SESSION",
+            "timestamp": "2026-12-10T10:00:00Z",
+            "actor": "demo-operator",
+            "source_workstation": "127.0.0.1",
+            "service_name": "HMI demo",
+            "severity": "High",
+            "captured_password": "DO_NOT_RETURN_THIS",
+            "forensics": {"events_timeline": [{
+                "timestamp": "2026-12-10T09:59:00Z",
+                "username": "demo-operator",
+                "source_host": "127.0.0.1",
+                "target_host": "hmi-local",
+                "service_name": "HMI demo",
+                "resource": "line/telemetry",
+                "action": "read_telemetry",
+                "status": "SUCCESS",
+                "password_captured": "DO_NOT_RETURN_THIS",
+                "secret": "DO_NOT_RETURN_THIS",
+            }]},
+        }]
+        with self.app.session_transaction() as current_session:
+            current_session["authenticated"] = True
+            current_session["username"] = "test-analyst"
+
+        response = self.app.get("/api/sessions")
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertEqual(len(payload), 1)
+        self.assertEqual(payload[0]["session_id"], "TEST-SESSION")
+        self.assertEqual(payload[0]["events"][0]["action"], "read_telemetry")
+        self.assertNotIn("password_captured", payload[0]["events"][0])
+        self.assertNotIn("captured_password", payload[0])
+        self.assertNotIn("DO_NOT_RETURN_THIS", response.get_data(as_text=True))
+
     def test_mitre_mapping_and_heatmap(self):
         """Test MITRE ATT&CK technique mapping for both Enterprise and ICS."""
         mapped = MitreEngine.map_incident_tactics(

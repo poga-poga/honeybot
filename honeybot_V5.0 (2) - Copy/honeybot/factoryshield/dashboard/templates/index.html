@@ -41,8 +41,19 @@
         </div>
     </header>
 
+    <nav class="section-nav" aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#attack-graph-section">Attack path</a>
+        <a href="#topology-section">Network</a>
+        <a href="#incidents-section">Incidents</a>
+        <a href="#attacker-sessions-section">Sessions</a>
+        <a href="#soar-section">Response</a>
+        <a href="#mitre-section">MITRE ATT&CK</a>
+        <a href="#honeytokens-section">Decoys</a>
+    </nav>
+
     <!-- Main Dashboard Container -->
-    <main class="dashboard-grid">
+    <main class="dashboard-grid" id="overview">
         <!-- Top KPI Stats Cards -->
         <section class="kpi-cards-row">
             <div class="kpi-card glass-panel" id="card-incidents">
@@ -240,7 +251,7 @@
         <!-- Main Middle Section: Network Topology & Recent Alerts Feed -->
         <div class="content-columns-split">
             <!-- Left Column: Enterprise Network Architecture -->
-            <section class="topology-panel glass-panel">
+            <section class="topology-panel glass-panel" id="topology-section">
                 <div class="panel-header-row">
                     <h3>🌐 JIM Enterprise Network Topology & Decoys (Purdue Model)</h3>
                     <span class="badge-tag">4 Isolated Segments</span>
@@ -252,7 +263,7 @@
             </section>
 
             <!-- Right Column: Live Incident Log & Forensics -->
-            <section class="incidents-panel glass-panel">
+            <section class="incidents-panel glass-panel" id="incidents-section">
                 <div class="panel-header-row">
                     <h3>🛡️ Live Incident Feed & Forensic Audit</h3>
                     <span class="badge-tag live-badge">Live Correlated Feed</span>
@@ -279,10 +290,26 @@
             </section>
         </div>
 
-        <!-- Captured Credentials Section -->
-        <section class="credentials-section glass-panel" style="border-color: rgba(239, 68, 68, 0.35); background: linear-gradient(180deg, rgba(30, 20, 35, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);">
+        <section class="sessions-section glass-panel" id="attacker-sessions-section">
             <div class="panel-header-row">
-                <h3 style="color: #f87171; display: flex; align-items: center; gap: 0.5rem;">
+                <div>
+                    <h3>Attacker sessions &amp; event timeline</h3>
+                    <p class="sessions-description">Related activity grouped by source and session identifier.</p>
+                </div>
+                <div class="session-header-tools">
+                    <input id="session-search" type="search" placeholder="Search source, service, asset…" aria-label="Search attacker sessions">
+                    <span class="badge-tag" id="sessions-count">Loading sessions…</span>
+                </div>
+            </div>
+            <div class="attacker-sessions-list" id="attacker-sessions-container" aria-live="polite">
+                <div class="loading-spinner">Loading attacker sessions…</div>
+            </div>
+        </section>
+
+        <!-- Captured Credentials Section -->
+        <section class="credentials-section glass-panel">
+            <div class="panel-header-row">
+                <h3>
                     <span>🔑</span>
                     <span>Captured Credentials & Attack Intel Repository</span>
                 </h3>
@@ -308,7 +335,7 @@
         </section>
 
         <!-- Honeytokens Inventory Section -->
-        <section class="honeytokens-section glass-panel">
+        <section class="honeytokens-section glass-panel" id="honeytokens-section">
             <div class="panel-header-row">
                 <h3>🪤 Honeytokens & Synthetic Decoys Inventory</h3>
                 <span class="badge-tag">Zero Real Credentials</span>

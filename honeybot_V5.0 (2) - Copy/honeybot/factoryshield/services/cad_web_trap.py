@@ -11,7 +11,7 @@ from datetime import datetime
 from factoryshield.config import CANARY_FILES_DIR
 from factoryshield.engine.detector import detector_engine
 
-cad_app = Flask("cad_web_trap")
+cad_app = Flask("cad_web_trap", static_folder=str(Path(__file__).resolve().parent / "static"))
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -35,6 +35,7 @@ HTML_TEMPLATE = """
         button { background: #0284c7; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
         button:hover { background: #0369a1; }
     </style>
+    <link rel="stylesheet" href="/static/service-theme.css">
 </head>
 <body>
     <div class="container">

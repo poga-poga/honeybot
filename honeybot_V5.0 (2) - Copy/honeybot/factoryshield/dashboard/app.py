@@ -265,6 +265,69 @@ def api_incidents():
     return jsonify(redact_sensitive_fields(detector_engine.incidents_history))
 
 
+@app.route("/api/sessions")
+@login_required
+def api_sessions():
+    """Expose a password-free view of incident timelines grouped by session."""
+    sessions = {}
+    event_fields = (
+        "timestamp", "username", "source_host", "target_host",
+        "service_name", "resource", "action", "status",
+    )
+
+    for incident in detector_engine.incidents_history:
+        session_id = incident.get("session_id")
+        if not session_id:
+            continue
+
+        entry = sessions.setdefault(session_id, {
+            "session_id": session_id,
+            "actor": incident.get("actor", "unknown"),
+            "source_ip": incident.get("source_workstation", "Unknown"),
+            "services": set(),
+            "target_hosts": set(),
+            "assets": set(),
+            "events": [],
+            "incident_ids": set(),
+            "started_at": incident.get("timestamp", ""),
+            "updated_at": incident.get("timestamp", ""),
+            "active": False,
+        })
+        entry["incident_ids"].add(incident.get("incident_id", ""))
+
+        timeline = (incident.get("forensics") or {}).get("events_timeline", [])
+        for event in timeline if isinstance(timeline, list) else []:
+            if not isinstance(event, dict):
+                continue
+            safe_event = {key: event[key] for key in event_fields if event.get(key) is not None}
+            safe_event.setdefault("timestamp", incident.get("timestamp", ""))
+            safe_event.setdefault("service_name", incident.get("service_name", "Unknown service"))
+            safe_event["incident_id"] = incident.get("incident_id", "")
+            safe_event["severity"] = incident.get("severity", "Low")
+            entry["events"].append(safe_event)
+            if safe_event.get("service_name"):
+                entry["services"].add(safe_event["service_name"])
+            if safe_event.get("target_host"):
+                entry["target_hosts"].add(safe_event["target_host"])
+            if safe_event.get("resource"):
+                entry["assets"].add(safe_event["resource"])
+
+        entry["services"].add(incident.get("service_name", "Unknown service"))
+        entry["updated_at"] = max(entry["updated_at"], incident.get("timestamp", ""))
+        entry["started_at"] = min(entry["started_at"], incident.get("timestamp", ""))
+
+    result = []
+    for entry in sessions.values():
+        entry["services"] = sorted(entry["services"])
+        entry["target_hosts"] = sorted(entry["target_hosts"])
+        entry["assets"] = sorted(entry["assets"])
+        entry["incident_ids"] = sorted(value for value in entry["incident_ids"] if value)
+        entry["events"].sort(key=lambda event: event.get("timestamp", ""))
+        result.append(entry)
+    result.sort(key=lambda item: item.get("updated_at", ""), reverse=True)
+    return jsonify(result)
+
+
 @app.route("/api/incidents/<incident_id>")
 @login_required
 def api_incident_detail(incident_id):

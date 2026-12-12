@@ -4,10 +4,11 @@ Simulates plc-sim01.jim.corp - Production Simulation Network
 """
 from flask import Flask, render_template_string, request, jsonify
 import threading
+from pathlib import Path
 from datetime import datetime
 from factoryshield.engine.detector import detector_engine
 
-plc_app = Flask("plc_trap_5020")
+plc_app = Flask("plc_trap_5020", static_folder=str(Path(__file__).resolve().parent / "static"))
 
 PLC_HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -37,6 +38,7 @@ PLC_HTML_TEMPLATE = """
         .btn-poll { background: #3182ce; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
         .btn-poll:hover { background: #2b6cb0; }
     </style>
+    <link rel="stylesheet" href="/static/service-theme.css">
 </head>
 <body>
     <div class="plc-chassis">

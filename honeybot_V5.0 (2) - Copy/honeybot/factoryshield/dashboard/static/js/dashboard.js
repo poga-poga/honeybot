@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchInput) searchInput.addEventListener("input", renderIncidents);
     if (severityFilter) severityFilter.addEventListener("change", renderIncidents);
     if (sortSelect) sortSelect.addEventListener("change", renderIncidents);
+    const sessionSearch = document.getElementById("session-search");
+    if (sessionSearch) sessionSearch.addEventListener("input", renderSessions);
 
     const benchBtn = document.getElementById("btn-run-benchmark");
     if (benchBtn) benchBtn.addEventListener("click", runAcademicBenchmark);
@@ -93,6 +95,7 @@ async function refreshDashboard() {
     const results = await Promise.allSettled([
         loadStats(),
         loadIncidents(),
+        loadSessions(),
         loadCredentials(),
         loadSoarStatus(),
         loadMitreMatrix()
@@ -258,7 +261,8 @@ function renderIncidents() {
 
     incidents.forEach(inc => {
         const card = document.createElement("div");
-        card.className = "incident-card-item";
+        const cardSeverity = ["Critical", "High", "Medium", "Low"].includes(inc.severity) ? inc.severity.toLowerCase() : "low";
+        card.className = `incident-card-item incident-${cardSeverity}`;
         card.tabIndex = 0;
         card.setAttribute("role", "button");
         card.setAttribute("aria-label", `Open incident ${inc.incident_id}`);
@@ -325,6 +329,67 @@ async function loadIncidents() {
     if (!Array.isArray(incidents)) throw new Error("Invalid incidents response");
     allIncidentsCache = incidents;
     renderIncidents();
+}
+
+let allSessionsCache = [];
+
+async function loadSessions() {
+    const sessions = await fetchJSON("/api/sessions");
+    if (!Array.isArray(sessions)) throw new Error("Invalid sessions response");
+    allSessionsCache = sessions;
+    renderSessions();
+}
+
+function renderSessions() {
+    const container = document.getElementById("attacker-sessions-container");
+    const count = document.getElementById("sessions-count");
+    if (!container || !count) return;
+
+    const query = (document.getElementById("session-search")?.value || "").trim().toLowerCase();
+    const sessions = allSessionsCache.filter(session => {
+        const searchable = [
+            session.session_id, session.actor, session.source_ip,
+            ...(session.services || []), ...(session.target_hosts || []), ...(session.assets || []),
+            ...(session.events || []).flatMap(event => [event.action, event.resource, event.target_host])
+        ].join(" ").toLowerCase();
+        return searchable.includes(query);
+    });
+
+    count.textContent = `${sessions.length} / ${allSessionsCache.length} sessions`;
+    if (sessions.length === 0) {
+        container.innerHTML = `<p class="incident-empty-state">${allSessionsCache.length ? "No sessions match this search." : "No correlated attacker sessions recorded yet."}</p>`;
+        return;
+    }
+
+    container.innerHTML = sessions.map(session => {
+        const events = Array.isArray(session.events) ? session.events : [];
+        const timeline = events.map((event, index) => {
+            const when = event.timestamp ? new Date(event.timestamp).toLocaleString() : "Time unavailable";
+            const severity = ["Critical", "High", "Medium", "Low"].includes(event.severity) ? event.severity : "Low";
+            return `<li class="session-event">
+                <span class="session-step">${index + 1}</span>
+                <div class="session-event-copy">
+                    <div class="session-event-title"><strong>${escapeHTML(event.action || "Observed activity")}</strong><span class="severity-badge sev-${severity}">${severity}</span></div>
+                    <span>${escapeHTML(event.service_name || "Unknown service")} · ${escapeHTML(event.target_host || "Unknown target")}</span>
+                    <small>${escapeHTML(event.resource || "No asset recorded")} · ${escapeHTML(event.status || "Unknown status")} · ${escapeHTML(when)}</small>
+                </div>
+            </li>`;
+        }).join("");
+        return `<article class="attacker-session-card">
+            <div class="session-card-heading">
+                <div><strong>${escapeHTML(session.session_id)}</strong><span>${escapeHTML(session.actor || "unknown")}</span></div>
+                <span class="session-state">Correlated</span>
+            </div>
+            <div class="session-summary">
+                <span><b>Source</b>${escapeHTML(session.source_ip || "Unknown")}</span>
+                <span><b>Services</b>${(session.services || []).map(escapeHTML).join(", ") || "Unknown"}</span>
+                <span><b>Targets</b>${(session.target_hosts || []).map(escapeHTML).join(", ") || "Unknown"}</span>
+                <span><b>Assets touched</b>${(session.assets || []).map(escapeHTML).join(", ") || "None recorded"}</span>
+                <span><b>Incidents</b>${(session.incident_ids || []).map(escapeHTML).join(", ") || "None"}</span>
+            </div>
+            <ol class="session-timeline">${timeline || "<li class='incident-empty-state'>No event detail recorded.</li>"}</ol>
+        </article>`;
+    }).join("");
 }
 
 // 6. SOAR Active Containment Management

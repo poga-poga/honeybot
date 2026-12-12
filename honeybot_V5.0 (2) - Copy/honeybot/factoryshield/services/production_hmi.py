@@ -6,10 +6,11 @@ Matching industrial robotic assembly lines with live PLC telemetry, canary trigg
 """
 from flask import Flask, render_template_string, request, jsonify
 import threading
+from pathlib import Path
 from datetime import datetime
 from factoryshield.engine.detector import detector_engine
 
-hmi_app = Flask("production_hmi_8080")
+hmi_app = Flask("production_hmi_8080", static_folder=str(Path(__file__).resolve().parent / "static"))
 
 HMI_HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -447,14 +448,18 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         /* Middle Box: Environmental & Mechanical Telemetry (TEMP, VIBRATION, PRESSURE) */
         .telemetry-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 1rem;
-            height: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(0.45rem, 1vw, 1rem);
+            min-height: 210px;
+            height: auto;
+            align-items: stretch;
         }
         .telemetry-col {
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 0.8rem;
         }
         .col-header {
             font-size: 0.85rem;
@@ -495,7 +500,8 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         }
         .env-item strong {
             font-family: 'Orbitron', monospace;
-            font-size: 1.4rem;
+            font-size: clamp(1rem, 1.45vw, 1.4rem);
+            overflow-wrap: anywhere;
         }
 
         /* Vibration Waveform Canvas */
@@ -514,7 +520,7 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         }
         .pressure-val {
             font-family: 'Orbitron', monospace;
-            font-size: 2.1rem;
+            font-size: clamp(1.25rem, 2.15vw, 2.1rem);
             font-weight: 900;
             color: #f87171;
             text-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
@@ -590,6 +596,60 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             background: #0369a1;
         }
 
+        .machine-details-panel {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            z-index: 15;
+            width: min(290px, calc(100% - 36px));
+            padding: 1rem;
+            color: var(--text-bright);
+            background: rgba(14, 24, 39, .97);
+            border: 1px solid rgba(99, 179, 208, .55);
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(0,0,0,.35);
+        }
+        .machine-details-panel[hidden] { display: none; }
+        .machine-details-heading { display:flex; justify-content:space-between; gap:.7rem; align-items:center; margin-bottom:.55rem; }
+        .machine-details-heading h3 { color:#c3e0e9; font:600 .95rem 'Orbitron', sans-serif; }
+        .machine-details-close { min-height:32px; padding:.25rem .55rem; }
+        .machine-details-panel p { color:var(--text-dim); font-size:.88rem; }
+        .machine-state-tag { display:inline-block; margin-top:.7rem; padding:.2rem .5rem; border-radius:4px; color:#b7dfc8; background:rgba(82,173,131,.13); font-size:.72rem; font-weight:700; letter-spacing:.04em; }
+        .machine-state-tag[data-state="warning"] { color:#f2d18a; background:rgba(227,178,79,.14); }
+        .machine-state-tag[data-state="alarm"] { color:#f3aaa6; background:rgba(217,104,98,.16); }
+        .hotspot { border:2px solid #74b6cb; background:rgba(43,104,128,.32); box-shadow:0 0 0 4px rgba(99,179,208,.1); }
+        .hotspot:hover, .hotspot:focus-visible { outline:2px solid #d7edf4; outline-offset:3px; transform:scale(1.12); }
+        .hotspot-large { border-style:solid; animation-duration:10s; }
+        .hotspot.hotspot-alarm { border-color:#d96862; background:rgba(217,104,98,.35); }
+        .assembly-card { backdrop-filter:blur(8px); box-shadow:0 8px 24px rgba(0,0,0,.35); }
+        #liveAlertBar { box-shadow:0 8px 26px rgba(0,0,0,.35); }
+        @media (max-width:760px) {
+            body { padding:.7rem !important; }
+            .top-navbar { align-items:flex-start; flex-wrap:wrap; gap:.7rem; }
+            .plant-title h1 { font-size:1rem; line-height:1.3; }
+            .top-actions { width:100%; flex-wrap:wrap; }
+            .stage-container { height:clamp(360px, 72vh, 520px); }
+            .assembly-card { top:10px; left:10px; width:106px; padding:.7rem .55rem; }
+            .exec-rate-vertical-container { height:140px; }
+            .machine-details-panel { right:10px; top:10px; width:min(230px,calc(100% - 130px)); }
+            .bottom-panel { grid-template-columns:1fr !important; }
+            .telemetry-grid { min-height: 190px; }
+            .telemetry-panel-box { padding: .8rem; }
+            .telemetry-panel-box .panel-title { font-size: .95rem; }
+            .temp-values { gap: .55rem; flex-wrap: wrap; }
+            .temp-item strong { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+            .pressure-val { font-size: clamp(1.2rem, 6vw, 1.8rem); }
+        }
+        @media (max-width:420px) {
+            .telemetry-grid { gap: .35rem; }
+            .col-header { font-size: .68rem; letter-spacing: .04em; }
+            .env-item small, .temp-item small { font-size: .68rem; }
+            .env-item strong { font-size: .88rem; }
+            .pressure-val { font-size: 1.12rem; }
+            .pressure-val span { font-size: .68rem; }
+        }
+        @media (prefers-reduced-motion:reduce) { .hotspot,.pulse-dot { animation:none !important; } }
+
         /* Live Alert Notification Banner */
         #liveAlertBar {
             position: fixed;
@@ -612,6 +672,7 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             to { transform: translateX(0); opacity: 1; }
         }
     </style>
+    <link rel="stylesheet" href="/static/service-theme.css">
 </head>
 <body>
 
@@ -625,8 +686,8 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
         </div>
         <div class="top-actions">
-            <span class="status-pill" id="scadaStatusPill"><span class="pulse-dot"></span> SCADA ONLINE</span>
-            <span style="font-family: monospace; font-size: 0.85rem; color: #94a3b8;">PLC: 192.168.30.80 (Modbus S7-1200)</span>
+            <span class="status-pill" id="scadaStatusPill"><span class="pulse-dot"></span> SIMULATION · ONLINE</span>
+            <span class="simulation-tag">Local simulated PLC · 192.168.30.80</span>
         </div>
     </div>
 
@@ -655,19 +716,27 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             <span style="font-size:0.68rem; color:#38bdf8; font-family:monospace; font-weight:bold;">● OPTIMAL</span>
         </div>
 
-        <!-- 3D Interactive WebGL / Wireframe Hologram Canvas -->
-        <canvas id="twinCanvas"></canvas>
+        <!-- Canvas 2D perspective illustration with animated industrial equipment -->
+        <canvas id="twinCanvas" role="img" aria-label="Canvas 2D perspective illustration of a simulated vehicle assembly line with conveyor, four robot arms and inspection gantry"></canvas>
 
-        <!-- Pulsing Hotspots on Assembly Line & Robotic Arms (Exact Match with Image) -->
-        <div class="hotspot" style="top: 25%; left: 38%;" onmouseover="showTip(event, 'Robot #01: Upper Articulation Arm (Angle 44.8°)')" onmouseout="hideTip()"></div>
-        <div class="hotspot" style="top: 36%; left: 32%;" onmouseover="showTip(event, 'Robot #01: Dual-Motor Turntable Base [Torque 850 Nm]')" onmouseout="hideTip()"></div>
-        <div class="hotspot" style="top: 52%; left: 40%;" onmouseover="showTip(event, 'Robot #03 (Front Left): Spot Weld Array #1')" onmouseout="hideTip()"></div>
-        <div class="hotspot hotspot-large" style="top: 18%; left: 78%;" onmouseover="showTip(event, 'Overhead 3D Vision LiDAR Scanner [Active Focus]')" onmouseout="hideTip()"></div>
-        <div class="hotspot" style="top: 48%; left: 79%;" onmouseover="showTip(event, 'Robot #04 (Front Right): Door & Bumper Mounting Arm')" onmouseout="hideTip()"></div>
-        <div class="hotspot" style="top: 28%; left: 85%;" onmouseover="showTip(event, 'Robot #02 (Rear Right): Precision Arc Welder')" onmouseout="hideTip()"></div>
+        <!-- Keyboard-accessible machine hotspots: hover for a label, select for details. -->
+        <button type="button" class="hotspot" aria-label="Robot 01 upper articulation arm details" style="top:25%;left:38%;" onclick="showMachineDetails('robot01')" onmouseover="showTip(event,'Robot 01 · Upper articulation arm')" onmouseout="hideTip()"></button>
+        <button type="button" class="hotspot" aria-label="Robot 01 turntable base details" style="top:36%;left:32%;" onclick="showMachineDetails('base')" onmouseover="showTip(event,'Robot 01 · Turntable base · 850 Nm')" onmouseout="hideTip()"></button>
+        <button type="button" class="hotspot" aria-label="Robot 03 spot weld array details" style="top:52%;left:40%;" onclick="showMachineDetails('robot03')" onmouseover="showTip(event,'Robot 03 · Spot weld array')" onmouseout="hideTip()"></button>
+        <button type="button" class="hotspot hotspot-large" aria-label="Vision scanner details" style="top:18%;left:78%;" onclick="showMachineDetails('vision')" onmouseover="showTip(event,'Overhead vision scanner · Active focus')" onmouseout="hideTip()"></button>
+        <button type="button" class="hotspot" aria-label="Robot 04 mounting arm details" style="top:48%;left:79%;" onclick="showMachineDetails('robot04')" onmouseover="showTip(event,'Robot 04 · Door and bumper mount')" onmouseout="hideTip()"></button>
+        <button type="button" class="hotspot" aria-label="Robot 02 arc welder details" style="top:28%;left:85%;" onclick="showMachineDetails('robot02')" onmouseover="showTip(event,'Robot 02 · Precision arc welder')" onmouseout="hideTip()"></button>
 
         <!-- Interactive Hotspot Tooltip -->
         <div class="hotspot-tooltip" id="hotspotTooltip"></div>
+        <aside class="machine-details-panel" id="machineDetailsPanel" aria-live="polite" hidden>
+            <div class="machine-details-heading">
+                <h3 id="machineDetailsTitle">Equipment details</h3>
+                <button type="button" class="machine-details-close" aria-label="Close equipment details" onclick="closeMachineDetails()">Close</button>
+            </div>
+            <p id="machineDetailsDescription"></p>
+            <span class="machine-state-tag" id="machineDetailsState">SIMULATED</span>
+        </aside>
     </div>
 
     <!-- Bottom Telemetry & Controls Panel (matching reference image layout) -->
@@ -728,7 +797,11 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
 
         <!-- Middle: Environmental & Mechanical Telemetry (TEMP, VIBRATION, PRESSURE, CO2, VOC, IAQ) -->
-        <div class="panel-box">
+        <div class="panel-box telemetry-panel-box">
+            <div class="telemetry-panel-heading">
+                <span>SIMULATED EQUIPMENT TELEMETRY</span>
+                <span id="telemetryUpdated" role="status">Waiting for local poll</span>
+            </div>
             <div class="telemetry-grid">
                 
                 <!-- Col 1: Temperature & CO2 -->
@@ -795,6 +868,11 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="panel-box actions-box">
             <h3 class="panel-title" style="font-size: 1rem;">SCADA Honeypot Traps</h3>
 
+            <button class="action-btn" type="button" onclick="loadSimulatedTelemetry()">
+                <span>Read simulated line telemetry</span>
+                <span style="font-size: 1.1rem;">&#x21bb;</span>
+            </button>
+
             <button class="action-btn" onclick="simulateModbusTamper()">
                 <span>Modbus Tamper (Reg 40108)</span>
                 <span style="font-size: 1.1rem;">&#x26A1;</span>
@@ -838,6 +916,30 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             tooltip.style.display = 'none';
         }
 
+        const machineDetails = {
+            robot01: { title: 'Robot 01 · Roof weld', description: 'Upper articulation arm · joint motion is simulated from the assembly cycle.', state: 'SIMULATED · NOMINAL' },
+            base: { title: 'Robot 01 · Turntable', description: 'Rotary base and drive assembly · nominal torque reference 850 Nm.', state: 'SIMULATED · NOMINAL' },
+            robot03: { title: 'Robot 03 · Spot weld', description: 'Front-left weld array · cycle position follows the shared animation clock.', state: 'SIMULATED · NOMINAL' },
+            vision: { title: 'Vision station · Overhead', description: 'Inspection and alignment scanner · simulated active focus marker.', state: 'SIMULATED · ONLINE' },
+            robot04: { title: 'Robot 04 · Bumper mount', description: 'Front-right assembly arm · motion and status are visual simulation.', state: 'SIMULATED · NOMINAL' },
+            robot02: { title: 'Robot 02 · Arc weld', description: 'Rear-right precision welder · visual spark effect indicates the weld cycle.', state: 'SIMULATED · NOMINAL' }
+        };
+
+        function showMachineDetails(machineId) {
+            const machine = machineDetails[machineId];
+            if (!machine) return;
+            document.getElementById('machineDetailsTitle').textContent = machine.title;
+            document.getElementById('machineDetailsDescription').textContent = machine.description;
+            const state = document.getElementById('machineDetailsState');
+            state.textContent = isAlarmMode ? 'SIMULATED · ALARM' : machine.state;
+            state.dataset.state = isAlarmMode ? 'alarm' : 'normal';
+            document.getElementById('machineDetailsPanel').hidden = false;
+        }
+
+        function closeMachineDetails() {
+            document.getElementById('machineDetailsPanel').hidden = true;
+        }
+
         // -------------------------------------------------------------
         // 2. Sparkline Rendering (OEE 93%)
         // -------------------------------------------------------------
@@ -875,6 +977,7 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         const vibCanvas = document.getElementById('vibrationCanvas');
         let vibPhase = 0;
         let isAlarmMode = false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         function drawVibration() {
             if (!vibCanvas) return;
@@ -926,8 +1029,10 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             }
             ctx.stroke();
 
-            vibPhase += isAlarmMode ? 0.25 : 0.04;
-            requestAnimationFrame(drawVibration);
+            if (!reduceMotion && !document.hidden) {
+                vibPhase += isAlarmMode ? 0.25 : 0.04;
+                requestAnimationFrame(drawVibration);
+            }
         }
         drawVibration();
 
@@ -953,33 +1058,36 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             // 1. Deep Space / Dark Cyan Cybernetic Particles Background
             drawHolographicStarfield(w, h);
 
-            // 2. Curving Holographic Grid Floor (Bottom-left grid waves as in image)
+            // 2. Perspective factory bay, overhead rails, lighting and safety markings
+            drawFactoryEnvironment(w, h);
+
+            // 3. Curving perspective floor grid
             drawCyberGridFloor(w, h);
 
-            // 3. Central Heavy Industrial Roller Bed Conveyor Platform
+            // 4. Industrial roller-bed conveyor and contact shadows
             const baseY = h * 0.72;
             drawIndustrialConveyorBed(w, baseY);
+            drawEquipmentShadows(w, baseY);
 
-            // 4. Standing Human Engineer Hologram (Left of vehicle, precisely as in user's image)
+            // 5. Scale reference: maintenance engineer silhouette
             drawEngineerSilhouette(w * 0.35, baseY - 8);
 
-            // 5. Heavy Commercial Truck / Vehicle Chassis in Center (Exact wireframe geometry)
+            // 6. Centerpiece: shaded heavy vehicle chassis
             const vehicleX = w * 0.55;
             const vehicleY = baseY - 12;
             drawExactVehicleWireframe(vehicleX, vehicleY, isAlarmMode);
 
-            // 6. The 4 Heavy Robotic Arms (Exact position, size, curves & joints matching the image)
-            // Robot 1: Rear-Left Robot (Elevated on base, angled down towards truck roof)
-            drawHeavyRobotArm(w * 0.31, baseY - 50, vehicleX - 60, vehicleY - 110, animAngle * 0.7, -1, 'ROBOT-01 (ROOF WELD)');
-
-            // Robot 2: Front-Left Robot (Lower base, working on front door/chassis)
-            drawHeavyRobotArm(w * 0.44, baseY, vehicleX - 70, vehicleY - 45, animAngle * 1.1, -1, 'ROBOT-03 (DOOR PILLAR)');
-
-            // Robot 3: Front-Right Robot (Massive curved arm working on front bumper/hood)
-            drawHeavyRobotArm(w * 0.76, baseY, vehicleX + 110, vehicleY - 35, animAngle * 0.9, 1, 'ROBOT-04 (FRONT BUMPER)');
-
-            // Robot 4: Rear-Right Robot (Under overhead radar sensor, working on hood/engine bay)
-            drawHeavyRobotArm(w * 0.88, baseY - 45, vehicleX + 70, vehicleY - 80, animAngle * 0.8, 1, 'ROBOT-02 (ENGINE HOOD)');
+            // 6. Robot pedestals sit on the same conveyor/floor plane and work in mirrored pairs.
+            // Each target stays inside the chassis footprint while the arm joints solve a reachable pose.
+            const outerOffset = Math.min(330, w * 0.39);
+            const innerOffset = Math.min(280, w * 0.32);
+            const robotFloorY = baseY - 1;
+            const sceneMargin = Math.min(45, w * 0.14);
+            const keepInScene = x => Math.max(sceneMargin, Math.min(w - sceneMargin, x));
+            drawHeavyRobotArm(keepInScene(vehicleX - outerOffset), robotFloorY, keepInScene(vehicleX - 155), vehicleY - 72, animAngle * 0.7, -1, 'ROBOT-01 (ROOF WELD)');
+            drawHeavyRobotArm(keepInScene(vehicleX - innerOffset), robotFloorY, keepInScene(vehicleX - 95), vehicleY - 40, animAngle * 1.1, -1, 'ROBOT-03 (DOOR PILLAR)');
+            drawHeavyRobotArm(keepInScene(vehicleX + innerOffset), robotFloorY, keepInScene(vehicleX + 95), vehicleY - 40, animAngle * 0.9, 1, 'ROBOT-04 (FRONT BUMPER)');
+            drawHeavyRobotArm(keepInScene(vehicleX + outerOffset), robotFloorY, keepInScene(vehicleX + 155), vehicleY - 72, animAngle * 0.8, 1, 'ROBOT-02 (ENGINE HOOD)');
 
             // 7. Right End Inspection Gate / Robot Pillar
             drawInspectionGantry(w * 0.95, baseY);
@@ -991,8 +1099,8 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
                 tCtx.shadowColor = '#00d2ff';
                 tCtx.shadowBlur = 18;
                 for (let s = 0; s < 5; s++) {
-                    const sx = vehicleX - 60 + (Math.random() - 0.5) * 16;
-                    const sy = vehicleY - 105 + (Math.random() - 0.5) * 16;
+                    const sx = vehicleX - 60 + Math.sin(animAngle * 9 + s * 7) * 9;
+                    const sy = vehicleY - 105 + Math.cos(animAngle * 11 + s * 5) * 8;
                     tCtx.beginPath();
                     tCtx.arc(sx, sy, 2 + Math.random() * 2, 0, Math.PI * 2);
                     tCtx.fill();
@@ -1000,8 +1108,10 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
                 tCtx.restore();
             }
 
-            animAngle += 0.024;
-            requestAnimationFrame(drawTwinScene);
+            if (!reduceMotion && !document.hidden) {
+                animAngle += 0.024;
+                requestAnimationFrame(drawTwinScene);
+            }
         }
 
         // Ambient Cybernetic Stars / Dust Particles
@@ -1043,7 +1153,72 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             tCtx.restore();
         }
 
-        // Conveyor Platform (Linear Bed with Ribbed Panels & Safety Handrails)
+        // Factory bay perspective and lighting trusses
+        function drawFactoryEnvironment(w, h) {
+            tCtx.save();
+            const horizon = h * 0.27;
+            const bayGlow = tCtx.createRadialGradient(w * 0.54, horizon, 8, w * 0.54, horizon, w * 0.62);
+            bayGlow.addColorStop(0, 'rgba(99, 179, 208, 0.16)');
+            bayGlow.addColorStop(1, 'rgba(11, 18, 32, 0)');
+            tCtx.fillStyle = bayGlow;
+            tCtx.fillRect(0, 0, w, h);
+
+            // Ceiling girders converge toward the rear of the production bay.
+            tCtx.strokeStyle = 'rgba(120, 158, 177, 0.22)';
+            tCtx.lineWidth = 2;
+            for (let bay = 0; bay < 6; bay++) {
+                const x = (w / 5) * bay;
+                tCtx.beginPath();
+                tCtx.moveTo(w * 0.5, horizon - 28);
+                tCtx.lineTo(x, h * 0.1);
+                tCtx.lineTo(x, h * 0.58);
+                tCtx.stroke();
+            }
+
+            tCtx.strokeStyle = 'rgba(99, 179, 208, 0.2)';
+            tCtx.lineWidth = 3;
+            [0.12, 0.21, 0.3].forEach((depth, index) => {
+                const y = h * depth;
+                tCtx.beginPath();
+                tCtx.moveTo(w * (0.08 + index * 0.035), y);
+                tCtx.lineTo(w * (0.93 - index * 0.035), y);
+                tCtx.stroke();
+            });
+
+            // Work-cell uprights, guarded zones and overhead inspection lamps.
+            [0.09, 0.23, 0.77, 0.93].forEach((xRatio, index) => {
+                const x = w * xRatio;
+                tCtx.fillStyle = 'rgba(18, 38, 57, 0.72)';
+                tCtx.fillRect(x - 5, h * 0.23, 10, h * 0.5);
+                tCtx.strokeStyle = index % 2 ? 'rgba(99, 179, 208, 0.38)' : 'rgba(227, 178, 79, 0.34)';
+                tCtx.lineWidth = 1.4;
+                tCtx.strokeRect(x - 5, h * 0.23, 10, h * 0.5);
+                tCtx.fillStyle = 'rgba(226, 236, 241, 0.75)';
+                tCtx.shadowColor = '#b7dbe6';
+                tCtx.shadowBlur = 12;
+                tCtx.fillRect(x - 20, h * 0.16, 40, 3);
+                tCtx.shadowBlur = 0;
+            });
+
+            // Cell identification labels are deliberately restrained and legible.
+            tCtx.font = '600 9px monospace';
+            tCtx.fillStyle = 'rgba(189, 211, 222, 0.72)';
+            tCtx.fillText('ASSEMBLY CELL 02', w * 0.08, h * 0.31);
+            tCtx.fillText('ROBOTIC WELD ZONE', w * 0.69, h * 0.31);
+            tCtx.restore();
+        }
+
+        function drawEquipmentShadows(w, baseY) {
+            tCtx.save();
+            const shadow = tCtx.createRadialGradient(w * 0.56, baseY + 12, 12, w * 0.56, baseY + 12, w * 0.34);
+            shadow.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
+            shadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            tCtx.fillStyle = shadow;
+            tCtx.fillRect(w * 0.16, baseY - 10, w * 0.68, 85);
+            tCtx.restore();
+        }
+
+        // Conveyor platform with moving rollers, frame rails and safety edge markings.
         function drawIndustrialConveyorBed(w, baseY) {
             tCtx.save();
             const color = isAlarmMode ? 'rgba(239, 68, 68, 0.7)' : 'rgba(56, 189, 248, 0.7)';
@@ -1073,6 +1248,32 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
                 tCtx.lineTo(bedX + bedW, gy);
                 tCtx.stroke();
             }
+
+            // The roller highlights travel smoothly with the shared cycle clock.
+            tCtx.strokeStyle = 'rgba(202, 220, 228, 0.42)';
+            tCtx.lineWidth = 2;
+            const rollerOffset = (animAngle * 18) % 24;
+            for (let rx = bedX + rollerOffset; rx < bedX + bedW; rx += 24) {
+                tCtx.beginPath();
+                tCtx.moveTo(rx, baseY + 3);
+                tCtx.lineTo(rx - 7, baseY + bedH - 3);
+                tCtx.stroke();
+            }
+
+            // Alternating amber safety strips on the front beam.
+            tCtx.save();
+            tCtx.beginPath();
+            tCtx.rect(bedX, baseY + bedH - 5, bedW, 5);
+            tCtx.clip();
+            tCtx.strokeStyle = 'rgba(227, 178, 79, 0.82)';
+            tCtx.lineWidth = 4;
+            for (let sx = bedX - 20; sx < bedX + bedW + 20; sx += 24) {
+                tCtx.beginPath();
+                tCtx.moveTo(sx, baseY + bedH);
+                tCtx.lineTo(sx + 10, baseY + bedH - 6);
+                tCtx.stroke();
+            }
+            tCtx.restore();
 
             tCtx.restore();
         }
@@ -1411,11 +1612,28 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             tCtx.fill();
             tCtx.shadowBlur = 0;
 
-            // 3. Lower Bicep Arm (Main Boom) with Realistic Solid Tapered Beam
-            const l1Len = 100;
-            const t1 = (dir === -1 ? -1.9 : -1.25) + Math.sin(angleMod) * 0.12;
-            const j2X = j1X + Math.cos(t1) * l1Len;
-            const j2Y = j1Y + Math.sin(t1) * l1Len;
+            // 3. Two-link inverse kinematics keeps both joints connected to a reachable, gently moving target.
+            const armScale = Math.min(1, Math.max(0.38, twinCanvas.width / 900));
+            const l1Len = 104 * armScale;
+            const l2Len = 92 * armScale;
+            const reachX = targetX + Math.sin(angleMod) * 5;
+            const reachY = targetY + Math.cos(angleMod * 0.85) * 3;
+            let dx = reachX - j1X;
+            let dy = reachY - j1Y;
+            let reach = Math.hypot(dx, dy);
+            const maxReach = l1Len + l2Len - 4;
+            const minReach = Math.abs(l1Len - l2Len) + 4;
+            reach = Math.max(minReach, Math.min(maxReach, reach));
+            dx = (dx / Math.hypot(reachX - j1X, reachY - j1Y)) * reach;
+            dy = (dy / Math.hypot(reachX - j1X, reachY - j1Y)) * reach;
+            const targetAngle = Math.atan2(dy, dx);
+            const elbowCos = Math.max(-1, Math.min(1, (reach * reach - l1Len * l1Len - l2Len * l2Len) / (2 * l1Len * l2Len)));
+            const elbowAngle = (dir === -1 ? 1 : -1) * Math.acos(elbowCos);
+            const shoulderAngle = targetAngle - Math.atan2(l2Len * Math.sin(elbowAngle), l1Len + l2Len * Math.cos(elbowAngle));
+            const j2X = j1X + Math.cos(shoulderAngle) * l1Len;
+            const j2Y = j1Y + Math.sin(shoulderAngle) * l1Len;
+            const toolX = j1X + Math.cos(targetAngle) * reach;
+            const toolY = j1Y + Math.sin(targetAngle) * reach;
 
             // Hydraulic Cylinder Piston alongside arm
             tCtx.strokeStyle = '#94a3b8';
@@ -1450,11 +1668,9 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
             tCtx.fillStyle = hubHighlight;
             tCtx.fill();
 
-            // 5. Forearm Linkage
-            const l2Len = 90;
-            const t2 = t1 + (dir === -1 ? 1.45 : -1.35) + Math.cos(angleMod * 1.1) * 0.14;
-            const j3X = j2X + Math.cos(t2) * l2Len;
-            const j3Y = j2Y + Math.sin(t2) * l2Len;
+            // 5. Forearm linkage terminates exactly at the wrist hub.
+            const j3X = toolX;
+            const j3Y = toolY;
 
             tCtx.strokeStyle = castFill;
             tCtx.lineWidth = 9;
@@ -1519,13 +1735,25 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         drawTwinScene();
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !reduceMotion) {
+                requestAnimationFrame(drawTwinScene);
+                requestAnimationFrame(drawVibration);
+            }
+        });
 
         // -------------------------------------------------------------
         // 5. Active Defense & Canary Simulation API
         // -------------------------------------------------------------
         function triggerVisualAlarm(msg) {
             isAlarmMode = true;
-            document.getElementById('scadaStatusPill').innerHTML = '<span class="pulse-dot"></span> SCADA ALARM';
+            document.getElementById('scadaStatusPill').innerHTML = '<span class="pulse-dot"></span> SIMULATION · ALARM';
+            document.querySelectorAll('.stage-container .hotspot').forEach(hotspot => hotspot.classList.add('hotspot-alarm'));
+            const detailState = document.getElementById('machineDetailsState');
+            if (!document.getElementById('machineDetailsPanel').hidden) {
+                detailState.textContent = 'SIMULATED · ALARM';
+                detailState.dataset.state = 'alarm';
+            }
             document.getElementById('scadaStatusPill').style.borderColor = '#ef4444';
             document.getElementById('scadaStatusPill').style.color = '#ef4444';
             document.getElementById('scadaStatusPill').style.background = 'rgba(239, 68, 68, 0.2)';
@@ -1582,6 +1810,32 @@ HMI_HTML_TEMPLATE = """<!DOCTYPE html>
                     triggerVisualAlarm(data.message);
                 });
         }
+
+        async function loadSimulatedTelemetry() {
+            const status = document.getElementById('telemetryUpdated');
+            status.textContent = 'Polling local simulator…';
+            try {
+                const response = await fetch('/api/line/telemetry?line=LINE-02');
+                if (!response.ok) throw new Error('Telemetry request failed');
+                const data = await response.json();
+                document.getElementById('valIntake').textContent = `${data.intake_temp} °C`;
+                document.getElementById('valExhaust').textContent = `${data.exhaust_temp} °C`;
+                document.getElementById('valCO2').textContent = `${data.co2} ppm`;
+                document.getElementById('valVOC').textContent = `${data.voc} ppm`;
+                document.getElementById('valPressure').textContent = `${data.pressure} psi`;
+                document.getElementById('valIAQ').textContent = `${data.iaq} IAQ`;
+                const oee = document.getElementById('oeeValue');
+                if (oee) oee.textContent = `${data.oee}%`;
+                const yieldValue = String(data.output_rate || '0%').replace('%', '');
+                document.getElementById('rateCursor').textContent = `${yieldValue}%`;
+                document.getElementById('rateCursor').style.bottom = `${Math.max(4, Math.min(96, Number(yieldValue)))}%`;
+                status.textContent = `Simulation updated ${new Date().toLocaleTimeString()}`;
+            } catch (error) {
+                status.textContent = 'Local simulation unavailable';
+            }
+        }
+
+        loadSimulatedTelemetry();
     </script>
 </body>
 </html>

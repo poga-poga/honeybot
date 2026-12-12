@@ -5,6 +5,7 @@ Port 2121: Industrial CAD Archive Web Gateway (for Web Browsers 'http://localhos
 """
 import socket
 import threading
+from pathlib import Path
 from datetime import datetime
 from flask import Flask, render_template_string, request, send_file
 import os
@@ -15,7 +16,7 @@ from factoryshield.engine.detector import detector_engine
 # ---------------------------------------------------------
 # 1. Port 2121: CAD Archive Web Gateway (Flask App for Browsers)
 # ---------------------------------------------------------
-ftp_web_app = Flask("ftp_web_2121")
+ftp_web_app = Flask("ftp_web_2121", static_folder=str(Path(__file__).resolve().parent / "static"))
 
 FTP_WEB_TEMPLATE = """
 <!DOCTYPE html>
@@ -41,6 +42,7 @@ FTP_WEB_TEMPLATE = """
         .meta-tag { font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold; }
         .tag-canary { background: rgba(239, 68, 68, 0.15); color: #f87171; }
     </style>
+    <link rel="stylesheet" href="/static/service-theme.css">
 </head>
 <body>
     <div class="box">
